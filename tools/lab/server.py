@@ -1,8 +1,9 @@
 """The lab page's small server, on this computer only.
 
 It serves the page, the clips and the sample that make_sample.py wrote, and it saves what Basel does:
-the checked word boundaries in gold.json, each recording in recordings/, and his verdict on
-each of al-Mu'allim's notes in verdicts.json.
+the checked word boundaries in gold.json, each recording in recordings/, his verdict on
+each of al-Mu'allim's notes in verdicts.json, and what he heard in each student's clip in
+students-heard.json.
 
     python tools/lab/server.py LAB_DIR [PORT]
 """
@@ -31,7 +32,9 @@ class Lab(SimpleHTTPRequestHandler):
             return str(self.lab / "recordings" / Path(path).name)
         if path.startswith("/clips/"):
             return str(self.lab / "clips" / Path(path).name)
-        if path in ("/sample.json", "/review.json"):
+        if path.startswith("/students/"):
+            return str(self.lab / "students" / Path(path).name)
+        if path in ("/sample.json", "/review.json", "/students.json"):
             return str(self.lab / path[1:])
         return str(HERE / "missing")
 
@@ -40,14 +43,16 @@ class Lab(SimpleHTTPRequestHandler):
             gold = self.lab / "gold.json"
             recordings = sorted(p.name for p in (self.lab / "recordings").glob("*-*.*"))
             verdicts = self.lab / "verdicts.json"
+            heard = self.lab / "students-heard.json"
             return self.send_json({"gold": json.loads(gold.read_text("utf-8")) if gold.exists() else {},
                                    "recordings": recordings,
-                                   "verdicts": json.loads(verdicts.read_text("utf-8")) if verdicts.exists() else {}})
+                                   "verdicts": json.loads(verdicts.read_text("utf-8")) if verdicts.exists() else {},
+                                   "heard": json.loads(heard.read_text("utf-8")) if heard.exists() else {}})
         return super().do_GET()
 
     def do_POST(self):
         body = self.rfile.read(int(self.headers.get("Content-Length", 0)))
-        if self.path in ("/gold", "/verdicts"):
+        if self.path in ("/gold", "/verdicts", "/students-heard"):
             data = json.loads(body)
             name = self.path[1:] + ".json"
             tmp = self.lab / (name + ".tmp")
