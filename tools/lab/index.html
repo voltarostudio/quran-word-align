@@ -74,6 +74,17 @@
   .btn.rec { background-image: linear-gradient(90deg, rgba(255,255,255,.35) var(--lvl, 0%), transparent 0); }
   .broken { color: var(--warn); font-size: 13px; font-weight: 600; }
   .intro { margin-bottom: 18px; color: var(--muted); }
+  .r { display: grid; grid-template-columns: 44px 1fr; gap: 18px; align-items: start; transition: opacity .5s, transform .5s cubic-bezier(.34, 1.4, .5, 1); }
+  .r.done { opacity: .62; } .r.done:hover { opacity: 1; }
+  .r.done .n { background: var(--accent); color: var(--accent-ink); }
+  .r .n { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--soft); font-weight: 600; transition: background .4s; }
+  .said { margin: 6px 0 12px; padding: 0; list-style: none; }
+  .said li { color: var(--warn); font-weight: 600; } .said li small { color: var(--muted); font-weight: 400; margin-inline-start: 8px; }
+  .verdict { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .verdict .btn.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); transform: scale(1.04); }
+  .verdict .btn[data-v="real"].on { background: var(--warn); border-color: var(--warn); color: #fff; }
+  .tally { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 18px; color: var(--muted); }
+  .tally b { color: var(--ink); font-size: 20px; margin-inline-end: 4px; }
 </style>
 </head>
 <body>
@@ -82,6 +93,7 @@
   <nav><span class="pill"></span>
     <button data-view="gold">حدود الكلمات</button>
     <button data-view="mist">الأخطاء المتعمّدة</button>
+    <button data-view="notes">تنبيهات المعلّم</button>
   </nav>
   <span class="saved" id="saved"></span>
 </header>
@@ -115,6 +127,11 @@
   <section class="view" id="mist">
     <p class="intro">لكل سطر تسجيلان: الآية كما تقرؤها عادةً، ثم الآية نفسها بالخطأ المكتوب في الكلمة المعلَّمة وحده. اقرأ الآية كاملة في الحالتين.</p>
     <div class="list" id="list"></div>
+  </section>
+  <section class="view" id="notes">
+    <p class="intro">هذه تنبيهات «المعلّم» على قراءاتك <b>الصحيحة</b>. استمع إلى الكلمة، ثم احكم: هل أخطأتَ فيها فعلًا، أم أخطأ النموذج؟ احكم على ما سمعتَ، لا على ما قصدتَ.</p>
+    <div class="tally" id="tally"></div>
+    <div class="list" id="rlist"></div>
   </section>
 </main>
 <script>
@@ -422,15 +439,70 @@ async function record(m, t, b) {
   busy = false;
 }
 
+// ---------- al-Mu'allim's notes on the correct takes ----------
+let review = [], verdicts = {}, rvSource;
+const buffers = {};
+async function rvPlay(file, from, to) {
+  ctx = ctx || new AudioContext(); await ctx.resume();
+  if (rvSource) { try { rvSource.stop(); } catch {} }
+  buffers[file] = buffers[file] || ctx.decodeAudioData(await (await fetch(`/recordings/${file}`)).arrayBuffer());
+  const b = await buffers[file];
+  from = Math.max(0, from); to = Math.min(b.duration, to ?? b.duration);
+  rvSource = ctx.createBufferSource(); rvSource.buffer = b; rvSource.connect(ctx.destination);
+  rvSource.start(0, from, to - from);
+}
+function tally() {
+  const v = Object.values(verdicts), c = k => v.filter(x => x === k).length;
+  $("#tally").innerHTML = `<span><b>${v.length}</b>من ${review.length} حكمتَ عليها</span>
+    <span><b>${c("real")}</b>أخطأتُ فعلًا</span><span><b>${c("model")}</b>أخطأ النموذج</span><span><b>${c("unsure")}</b>لست متأكدًا</span>`;
+}
+function rcard(g, i) {
+  const el = document.createElement("div");
+  el.id = `r${i}`;
+  el.className = "card r" + (verdicts[g.key] ? " done" : "");
+  const text = g.words.map((w, k) => k + 1 === g.word ? `<mark>${w}</mark>` : w).join(" ");
+  const v = verdicts[g.key];
+  el.innerHTML = `<div class="n">${i + 1}</div><div>
+    <div class="ayah" style="font-family:'KFGQPC Hafs',serif">${text}</div>
+    <ul class="said">${g.notes.map(n => `<li>${n.say}${n.confidence ? `<small>ثقته ${Math.round(n.confidence * 100)}٪</small>` : ""}</li>`).join("")}</ul>
+    <div class="tools" style="margin-top:0">
+      <button class="btn main" data-p="word">▶ الكلمة</button>
+      <button class="btn" data-p="slow">▶ الكلمة أبطأ</button>
+      <button class="btn" data-p="ayah">▶ الآية</button>
+      <span class="ref">سورة ${g.surah}، الآية ${g.ayah} · التسجيل ${g.item}</span>
+    </div>
+    <div class="verdict">
+      <button class="btn${v === "real" ? " on" : ""}" data-v="real">أخطأتُ فعلًا</button>
+      <button class="btn${v === "model" ? " on" : ""}" data-v="model">قرأتُها صحيحة، أخطأ النموذج</button>
+      <button class="btn${v === "unsure" ? " on" : ""}" data-v="unsure">لست متأكدًا</button>
+    </div></div>`;
+  const s = g.start_ms / 1000, e = g.end_ms / 1000;
+  el.querySelector('[data-p="word"]').onclick = () => rvPlay(g.file, s - 0.3, e + 0.3);
+  el.querySelector('[data-p="slow"]').onclick = async () => { await rvPlay(g.file, s - 0.3, e + 0.3); rvSource.playbackRate.value = 0.6; };
+  el.querySelector('[data-p="ayah"]').onclick = () => rvPlay(g.file, 0);
+  el.querySelectorAll("[data-v]").forEach(b => b.onclick = async () => {
+    verdicts[g.key] = b.dataset.v;
+    $(`#r${i}`).replaceWith(rcard(g, i)); tally();
+    await fetch("/verdicts", { method: "POST", body: JSON.stringify(verdicts) });
+    $("#saved").textContent = `حُفظ ${i + 1} ✓`;
+    const next = review.findIndex((x, k) => k > i && !verdicts[x.key]);
+    if (next >= 0) $(`#r${next}`).scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+  return el;
+}
+function rlist() { const box = $("#rlist"); box.innerHTML = ""; review.forEach((g, i) => box.appendChild(rcard(g, i))); tally(); }
+
 // ---------- start ----------
 (async () => {
   sample = await (await fetch("sample.json")).json();
   const state = await (await fetch("/state")).json();
-  gold = state.gold; recordings = new Set(state.recordings);
+  gold = state.gold; recordings = new Set(state.recordings); verdicts = state.verdicts || {};
   list();
+  try { review = await (await fetch("review.json")).json(); } catch (e) { review = []; }
+  rlist();
   const first = sample.gold.findIndex(it => !(gold[it.clip] && gold[it.clip].words.every(w => w.ok)));
   await load(first < 0 ? 0 : first);
-  show(location.hash === "#mist" ? "mist" : "gold");
+  show(["#mist", "#notes"].includes(location.hash) ? location.hash.slice(1) : "gold");
 })();
 </script>
 </body>

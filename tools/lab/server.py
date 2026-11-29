@@ -1,7 +1,8 @@
 """The lab page's small server, on this computer only.
 
 It serves the page, the clips and the sample that make_sample.py wrote, and it saves what Basel does:
-the checked word boundaries in gold.json and each recording in recordings/.
+the checked word boundaries in gold.json, each recording in recordings/, and his verdict on
+each of al-Mu'allim's notes in verdicts.json.
 
     python tools/lab/server.py LAB_DIR [PORT]
 """
@@ -30,26 +31,29 @@ class Lab(SimpleHTTPRequestHandler):
             return str(self.lab / "recordings" / Path(path).name)
         if path.startswith("/clips/"):
             return str(self.lab / "clips" / Path(path).name)
-        if path == "/sample.json":
-            return str(self.lab / "sample.json")
+        if path in ("/sample.json", "/review.json"):
+            return str(self.lab / path[1:])
         return str(HERE / "missing")
 
     def do_GET(self):
         if self.path == "/state":
             gold = self.lab / "gold.json"
             recordings = sorted(p.name for p in (self.lab / "recordings").glob("*-*.*"))
+            verdicts = self.lab / "verdicts.json"
             return self.send_json({"gold": json.loads(gold.read_text("utf-8")) if gold.exists() else {},
-                                   "recordings": recordings})
+                                   "recordings": recordings,
+                                   "verdicts": json.loads(verdicts.read_text("utf-8")) if verdicts.exists() else {}})
         return super().do_GET()
 
     def do_POST(self):
         body = self.rfile.read(int(self.headers.get("Content-Length", 0)))
-        if self.path == "/gold":
-            gold = json.loads(body)
-            tmp = self.lab / "gold.json.tmp"
-            tmp.write_text(json.dumps(gold, ensure_ascii=False, indent=1), "utf-8")
-            tmp.replace(self.lab / "gold.json")
-            return self.send_json({"saved": len(gold)})
+        if self.path in ("/gold", "/verdicts"):
+            data = json.loads(body)
+            name = self.path[1:] + ".json"
+            tmp = self.lab / (name + ".tmp")
+            tmp.write_text(json.dumps(data, ensure_ascii=False, indent=1), "utf-8")
+            tmp.replace(self.lab / name)
+            return self.send_json({"saved": len(data)})
         m = re.fullmatch(r"/recording/(\d+)/(\w+)", self.path)
         if m and m.group(2) in TAKES and body:
             folder = self.lab / "recordings"

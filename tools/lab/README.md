@@ -20,3 +20,9 @@ python tools/lab/server.py ~/quran-word-align-v3/lab
 
 Then open http://localhost:8766 in Safari or Chrome (the microphone needs a real browser).
 Work is saved as it is done, in the lab folder: `gold.json` and `recordings/`.
+
+## Al-Mu'allim's notes (third tab)
+
+Basel hears each phoneme note al-Mu'allim made on his correct takes, and says whether he really made
+the mistake or the model did. `make_review.py LAB_DIR basel-notes.csv` writes `review.json` from the
+PC's job 1b results. His verdicts are saved in `verdicts.json`.
