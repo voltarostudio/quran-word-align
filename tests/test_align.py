@@ -337,3 +337,25 @@ def test_al_fatihas_voice_is_taken_after_its_basmala(tmp_path):
     (tmp_path / "112.json").write_text(j.dumps({"1": w(4, 3000)}))
     assert surah_voice_from(tmp_path / "001.json", 5000) == 9000
     assert surah_voice_from(tmp_path / "112.json", 3000) == 3000
+
+
+def test_mp3quran_riwayah_names():
+    """A recitation is aligned on the mushaf of its own riwayah, never one whose name only begins alike."""
+    from quran_word_align.mp3quran import riwayah_of
+    assert riwayah_of("حفص عن عاصم") == "hafs" and riwayah_of("المصحف المجود") == "hafs"
+    assert riwayah_of("شعبة  عن عاصم") == "shubah"
+    assert riwayah_of("الدوري عن أبي عمرو -التوسط-") == "duri"
+    assert riwayah_of("قالون عن نافع من طريق أبي نشيط") == "qalun"
+    for other in ("الدوري عن الكسائي", "البزي وقنبل عن ابن كثير", "ورش عن نافع من طريق أبي بكر الأصبهاني",
+                  "برواية الدوري عن أبي عمرو - بالجمع-", "خلف عن حمزة"):
+        assert riwayah_of(other) is None, other
+
+
+def test_riwayah_words():
+    """Every riwayah's words are the Complex's, each with letters the model hears."""
+    from quran_word_align.align import RIWAYAT, letters, mushaf_words
+    counts = {"hafs": 6236, "shubah": 6236, "bazzi": 6220, "susi": 6218, "duri": 6217, "warsh": 6214, "qalun": 6214}
+    for r in RIWAYAT:
+        words = mushaf_words(r)
+        assert len(words) == counts[r], r
+        assert all(letters(t) for ws in words.values() for _, t in ws), r

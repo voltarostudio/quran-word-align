@@ -49,7 +49,7 @@ def hafs_words() -> Words:
     return mushaf_words("hafs")
 
 
-RIWAYAT = ("hafs", "warsh", "qalun")
+RIWAYAT = ("hafs", "warsh", "qalun", "shubah", "bazzi", "susi", "duri")
 
 
 def basmala_words() -> list[tuple[int, str]]:

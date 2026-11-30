@@ -19,7 +19,7 @@ configs:
 
 When each word of the Quran starts and ends in {reciters} recitations from
 [mp3quran.net](https://www.mp3quran.net): {hafs} in the reading of Hafs (some of them mujawwad),
-{warsh} of Warsh and {qalun} of Qalun, about {words} timed words. With them an app can light up each word of the mushaf as the reciter
+{warsh} of Warsh, {qalun} of Qalun{others}, about {words} timed words. With them an app can light up each word of the mushaf as the reciter
 reads it, cut a recitation word by word, or subtitle it.
 
 The timings are ours, made with [quran-word-align](https://github.com/voltarostudio/quran-word-align),
@@ -42,13 +42,14 @@ What changed in each version: [CHANGELOG](https://github.com/voltarostudio/quran
 | `basmala_words.csv` | the basmala's four words in each surah's file that opens with one, `reciter, surah, word, start_ms, end_ms, confidence, own_voice` (word 1 to 4: بسم، الله، الرحمن، الرحيم), to light them as they are heard: given only where each word is heard clearly (confidence 0.5 or more, 0.75 on average) and the four end before ayah 1, so a light never runs ahead of the voice; other files are left out. `own_voice` is as `basmala_own_voice` in `openings.csv`: the words are given either way, as they time the file's audio whoever says it |
 | `quality.csv` | the table below |
 | `differs-from-mp3quran.csv` | ayahs we place outside mp3quran's ayah timing, to check |
-| `hafs-words.json`, `warsh-words.json`, `qalun-words.json` | the words: `{"surah:ayah": [[word, text], ...]}`, the King Fahd Complex's text of each riwayah |
+| `<riwayah>-words.json` (`hafs`, `warsh`, `qalun`, `shubah`, `bazzi`, `susi`, `duri`) | the words: `{"surah:ayah": [[word, text], ...]}`, the King Fahd Complex's text of each riwayah |
 
 - **Times** are milliseconds from the start of the surah's recording on mp3quran.net
   (`<audio_folder><surah:03>.mp3`).
 - **Words** are numbered as the King Fahd Complex's mushaf of the riwayah numbers them, from 1 in each
-  ayah; **ayahs** as that mushaf counts them (Warsh and Qalun count 6,214, and their al-Fatiha does not
-  count the basmala as an ayah).
+  ayah; **ayahs** as that mushaf counts them (Hafs and Shu'bah 6,236, al-Bazzi 6,220, al-Susi 6,218, al-Duri
+  6,217, Warsh and Qalun 6,214; but in Hafs, Shu'bah and al-Bazzi, al-Fatiha does not count the basmala as
+  an ayah).
 - **A word starts** where its first letter is heard; after a pause, where the voice comes back. It
   **ends** where the next word starts, or where the voice stops if the reciter pauses first.
 - **Confidence**, from 0 to 1, is how clearly the model heard the word's letters where they were placed.
@@ -122,7 +123,7 @@ unchanged. Nothing here comes from Quran.com. See `LICENSE.md`.
 ## بالعربية
 
 توقيتُ كلِّ كلمةٍ من كلمات القرآن، متى تبدأ ومتى تنتهي، في {reciters} تلاوةً من موقع mp3quran.net:
-{hafs} برواية حفص (منها المجوَّد)، و{warsh} برواية ورش، و{qalun} برواية قالون. يُعلِّم بها التطبيقُ الكلمةَ في المصحف
+{hafs} برواية حفص (منها المجوَّد)، و{warsh} برواية ورش، و{qalun} برواية قالون{others_ar}. يُعلِّم بها التطبيقُ الكلمةَ في المصحف
 حين يقرؤها القارئ، أو يقطع بها التلاوة كلمةً كلمة.
 
 التوقيت من عملنا، صنعناه بأداة quran-word-align، وهو مباحٌ برخصة **CC-BY 4.0**: انقله وانشره وعدّله

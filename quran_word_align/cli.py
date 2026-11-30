@@ -24,14 +24,10 @@ import urllib.request
 from .align import RIWAYAT, Model, Recording, align_ayahs, align_recording, follow, mushaf_words, next_words
 from .detect import locate
 from .formats import EXTENSIONS, FORMATS
+from .mp3quran import API, USER_AGENT, reads as mp3quran_reads, riwayah_of
 
-API = "https://www.mp3quran.net/api/v3"
 CACHE = Path.home() / ".cache" / "quran-word-align" / "audio"
-USER_AGENT = "quran-word-align (github.com/voltarostudio/quran-word-align)"
-# mp3quran's names of the riwayat this tool has the mushaf of.
-# "المصحف المجود" is Hafs, recited mujawwad (slow, with repeats, which the aligner follows).
 AUDIO_EXTENSIONS = {".mp3", ".m4a", ".wav", ".ogg", ".opus", ".flac", ".aac"}
-MP3QURAN_RIWAYAT = {"حفص": "hafs", "ورش": "warsh", "قالون": "qalun", "المصحف المجود": "hafs"}
 
 
 def _get(url: str) -> bytes:
@@ -59,14 +55,11 @@ def write(out: Path, surah: int, result: dict, words, formats: list[str]) -> Non
     print(f"{out}/{surah:03}: {len(result)} ayahs, {timed} words")
 
 
-def _riwayah_of(rewaya: str) -> str | None:
-    return next((r for name, r in MP3QURAN_RIWAYAT.items() if rewaya.startswith(name)), None)
-
-
 def reads() -> None:
-    for read in json.loads(_get(f"{API}/ayat_timing/reads")):
-        known = _riwayah_of(read.get("rewaya", "")) or "not supported"
-        print(f"{read['id']:>5}  {read['name']}  ({read.get('rewaya', '')}: {known})")
+    for read in sorted(mp3quran_reads().values(), key=lambda r: r["id"]):
+        known = riwayah_of(read["rewaya"]) or "not supported"
+        timed = ", with ayah timings" if read["timed"] else ""
+        print(f"{read['id']:>5}  {read['name']}  ({read['rewaya']}: {known}; {len(read['surahs'])} surahs{timed})")
 
 
 def mp3quran(read_id: int, surahs: list[int], out: Path, ayah_timings: bool, formats: list[str],
@@ -75,8 +68,10 @@ def mp3quran(read_id: int, surahs: list[int], out: Path, ayah_timings: bool, for
     mp3quran's ayah timings are not (they are off by an ayah in some surahs). With it, each ayah is
     aligned in the window of mp3quran's timing, widened by three seconds: they are cut ayah to ayah
     with no gap, and sometimes a little off."""
-    read = next(r for r in json.loads(_get(f"{API}/ayat_timing/reads")) if r["id"] == read_id)
-    riwayah = _riwayah_of(read.get("rewaya", ""))
+    read = mp3quran_reads()[read_id]
+    if ayah_timings and not read["timed"]:
+        raise SystemExit(f"{read['name']}: mp3quran.net gives no ayah timings for this recording; leave out --ayah-timings")
+    riwayah = riwayah_of(read["rewaya"])
     if not riwayah:
         raise SystemExit(f"{read['name']}: {read.get('rewaya')} is not one of the riwayat this tool has ({', '.join(RIWAYAT)})")
     words, model = mushaf_words(riwayah), Model()

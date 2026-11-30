@@ -18,7 +18,10 @@ from dataclasses import dataclass
 from functools import lru_cache
 import math
 
-from .align import BLANK, RIWAYAT, SPACE, letters, mushaf_words
+from .align import BLANK, SPACE, letters, mushaf_words
+
+# The riwayat told apart by ear. Shu'bah reads Hafs's letters but in a few words, too few to tell.
+RIWAYAT = ("hafs", "warsh", "qalun")
 
 HEAR_SECONDS = 180.0      # the opening heard to decide
 SURAH_CANDIDATES = 3      # surahs whose riwayat are compared

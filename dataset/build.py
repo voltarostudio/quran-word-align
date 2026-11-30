@@ -30,7 +30,8 @@ import zipfile
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parent))
 
-from quran_word_align.align import mushaf_words  # noqa: E402
+from quran_word_align.align import RIWAYAT, mushaf_words  # noqa: E402
+from quran_word_align.mp3quran import reads as mp3quran_reads, riwayah_of  # noqa: E402
 from basmala import CLEAR, lit_basmala, mean, shortest  # noqa: E402
 from voice import same_voice  # noqa: E402
 
@@ -67,9 +68,10 @@ RECITERS = {
     270: ("qalun", "husary-qalun", "Mahmoud Khalil Al-Husary (Qalun)"),
     208: ("qalun", "dokali-alim", "Al-Dokali Muhammad Al-Alim (Qalun)"),
 }
-RIWAYAH_NAMES = {"hafs": "Hafs", "warsh": "Warsh", "qalun": "Qalun"}
-# mp3quran's riwayat this dataset has the mushaf of; "المصحف المجود" is Hafs, recited mujawwad.
-MP3QURAN_RIWAYAT = {"حفص": "hafs", "ورش": "warsh", "قالون": "qalun", "المصحف المجود": "hafs"}
+RIWAYAH_NAMES = {"hafs": "Hafs", "warsh": "Warsh", "qalun": "Qalun", "shubah": "Shu'bah", "bazzi": "Al-Bazzi",
+                 "susi": "Al-Susi", "duri": "Al-Duri"}
+RIWAYAH_NAMES_AR = {"hafs": "حفص", "warsh": "ورش", "qalun": "قالون", "shubah": "شعبة", "bazzi": "البزي",
+                    "susi": "السوسي", "duri": "الدوري عن أبي عمرو"}
 
 
 def all_reciters(aligned: Path) -> dict[int, tuple[str, str, str]]:
@@ -80,8 +82,7 @@ def all_reciters(aligned: Path) -> dict[int, tuple[str, str, str]]:
     for r in json.loads(urllib.request.urlopen(request, timeout=120).read())["reciters"]:
         for m in r["moshaf"]:
             eng[m["id"]] = (r["name"], m["name"], m["server"])
-    request = urllib.request.Request(f"{API}/ayat_timing/reads", headers={"User-Agent": "quran-word-align dataset build"})
-    reads = {r["id"]: r for r in json.loads(urllib.request.urlopen(request, timeout=120).read())}
+    reads = mp3quran_reads()
     out = dict(RECITERS)
     slugs = {slug for _, slug, _ in RECITERS.values()}
     for path in sorted(aligned.iterdir(), key=lambda p: int(p.name) if p.name.isdigit() else 0):
@@ -89,7 +90,7 @@ def all_reciters(aligned: Path) -> dict[int, tuple[str, str, str]]:
             continue
         read_id = int(path.name)
         rewaya = reads.get(read_id, {}).get("rewaya", "")
-        riwayah = next((r for k, r in MP3QURAN_RIWAYAT.items() if rewaya.startswith(k)), None)
+        riwayah = riwayah_of(rewaya)
         if not riwayah or read_id not in eng:
             continue
         name, kind, server = eng[read_id]
@@ -189,8 +190,7 @@ def in_own_voice(places: dict, heard: dict, audio: Path) -> None:
 
 def build(aligned: Path, mp3quran: Path, audio: Path, out: Path, version: str, basmala: Path | None = None,
           voices: Path | None = None) -> None:
-    request = urllib.request.Request(f"{API}/ayat_timing/reads", headers={"User-Agent": "quran-word-align dataset build"})
-    reads = {r["id"]: r for r in json.loads(urllib.request.urlopen(request, timeout=120).read())}
+    reads = mp3quran_reads()
     if out.exists():
         shutil.rmtree(out)
     (out / "timings").mkdir(parents=True)
@@ -225,7 +225,8 @@ def build(aligned: Path, mp3quran: Path, audio: Path, out: Path, version: str, b
             expected_words += sum(len(words[(surah, n)]) for n in ayahs)
             timed_words += sum(len({w[0] for w in result.get(str(n), [])}) for n in ayahs)
             # Is each ayah where mp3quran's ayah timing puts it? Our start inside their span.
-            rows = {int(r["ayah"]): r for r in mp3quran_rows(mp3quran, read_id, surah) if int(r["ayah"]) >= 1}
+            rows = ({int(r["ayah"]): r for r in mp3quran_rows(mp3quran, read_id, surah) if int(r["ayah"]) >= 1}
+                    if read["timed"] else {})       # mp3quran gives no ayah timings for this one
             for n in ayahs:
                 ws, r = result.get(str(n)), rows.get(n)
                 if not ws or not r:
@@ -252,7 +253,7 @@ def build(aligned: Path, mp3quran: Path, audio: Path, out: Path, version: str, b
                         "words_timed_pct": round(100 * timed_words / expected_words, 2), "words": n_words,
                         "median_confidence": round(statistics.median(confidence), 2),
                         "confident_pct": round(100 * sum(c >= 0.7 for c in confidence) / len(confidence), 1),
-                        "ayahs_compared": compared, "agree_with_mp3quran_pct": round(100 * agree / max(compared, 1), 2)})
+                        "ayahs_compared": compared, "agree_with_mp3quran_pct": round(100 * agree / compared, 2) if compared else None})
         print(f"{slug}: {len(files)} surahs, {n_words} words, {agree}/{compared} ayahs where mp3quran puts them")
 
     def write_csv(name: str, rows: list[dict], fields: list[str] | None = None) -> None:
@@ -301,7 +302,8 @@ def build(aligned: Path, mp3quran: Path, audio: Path, out: Path, version: str, b
              "|---|---|---|---|---|---|---|"]
     for q in quality:
         table.append(f"| {q['name_en']} | {RIWAYAH_NAMES[q['riwayah']]} | {q['surahs']} | {q['words_timed_pct']}% | "
-                     f"{q['median_confidence']:.2f} | {q['confident_pct']}% | {q['agree_with_mp3quran_pct']}% |")
+                     f"{q['median_confidence']:.2f} | {q['confident_pct']}% | "
+                     + (f"{q['agree_with_mp3quran_pct']}% |" if q["ayahs_compared"] else "no ayah timings |"))
     names = {slug: name for _, slug, name in everyone.values()}
     worst = Counter((d["reciter"], d["surah"]) for d in differ).most_common(6)
     worst_text = ", ".join(f"{names[r]}, surah {s}: {n} ayahs" for (r, s), n in worst)
@@ -309,6 +311,8 @@ def build(aligned: Path, mp3quran: Path, audio: Path, out: Path, version: str, b
     n_checked = sum(len(v) for v in checked.values())
     totals = {"words": f"{len(words_rows) / 1e6:.2f} million", "reciters": str(len(reciters)),
               "hafs": str(by["hafs"]), "warsh": str(by["warsh"]), "qalun": str(by["qalun"]),
+              "others": "".join(f", {by[r]} of {RIWAYAH_NAMES[r]}" for r in RIWAYAT[3:] if by[r]),
+              "others_ar": "".join(f"، و{by[r]} برواية {RIWAYAH_NAMES_AR[r]}" for r in RIWAYAT[3:] if by[r]),
               "checked": f"{n_checked:,}",
               "differ": f"{len(differ):,}", "compared": f"{sum(q['ayahs_compared'] for q in quality):,}"}
     readme = (HERE / "card.md").read_text(encoding="utf-8").replace("{version}", version)
@@ -321,7 +325,7 @@ def build(aligned: Path, mp3quran: Path, audio: Path, out: Path, version: str, b
     (out / "README.md").write_text(readme, encoding="utf-8")
     (HERE / "README.md").write_text(readme, encoding="utf-8")  # the card as published, to read on GitHub
     shutil.copy(HERE / "LICENSE-DATA.md", out / "LICENSE.md")
-    for riwayah in ("hafs", "warsh", "qalun"):
+    for riwayah in sorted({r["riwayah"] for r in reciters}, key=RIWAYAT.index):
         shutil.copy(HERE.parent / "quran_word_align" / "data" / f"{riwayah}-words.json", out / f"{riwayah}-words.json")
     archive = out.parent / f"{out.name}.zip"
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
