@@ -1,0 +1,100 @@
+# Pilot run: proves the whole pipeline (data -> training -> ONNX -> phone) in a few hours.
+# Copy this file to try variations; every script takes --config <file>.
+
+name: pilot                      # names the manifests and the run folder
+
+paths:
+  data_dir: data                 # audio + manifests (large). Relative paths are inside training/
+  run_dir: runs/pilot            # checkpoints, logs, exported model
+  warsh_text: ../app/src/main/assets/quran/ayas.txt   # Warsh text used for Warsh labels
+  app_assets: ../app/src/main/assets/asr/quran        # export.py copies the final model here
+
+data:
+  # Reciters are everyayah.com folder names (https://everyayah.com/data/<folder>/SSSAAA.mp3).
+  hafs_reciters:
+    - Alafasy_64kbps
+    - Husary_64kbps
+    - Minshawy_Murattal_128kbps
+    - Abdul_Basit_Murattal_64kbps
+    - Abdurrahmaan_As-Sudais_64kbps
+    - Saood_ash-Shuraym_64kbps
+    - Maher_AlMuaiqly_64kbps
+    - Abu_Bakr_Ash-Shaatree_64kbps
+    - Hudhaify_64kbps
+    - Muhammad_Ayyoub_64kbps
+    - Ghamadi_40kbps
+    - Husary_Muallim_128kbps
+    - khalefa_al_tunaiji_64kbps
+  warsh_reciters:
+    - warsh/warsh_ibrahim_aldosary_128kbps
+    - warsh/warsh_yassin_al_jazaery_64kbps
+    - warsh/warsh_Abdul_Basit_128kbps
+  # Never trained on; only used to measure accuracy on unseen voices. Your own phone recordings
+  # can go here too (see README): a name starting with "warsh/" is labelled with the Warsh text.
+  test_reciters:
+    - Hani_Rifai_64kbps
+    - Ibrahim_Akhdar_64kbps
+  # Surahs held out of Warsh training (the app's recitation tests replay 1, 18, 36, 55, 67, 112).
+  warsh_test_surahs: [1, 18, 36, 55, 67, 112]
+  surahs: all                    # "all" or a list of surah numbers, e.g. [1, 78, 112, 113, 114]
+  max_hours_per_reciter: 12      # null = everything; caps dataset size (random ayahs per reciter)
+  min_duration: 0.8              # seconds
+  max_duration: 450.0            # seconds; the longest ayahs (al-Baqara 282 mujawwad) run ~7 min
+  valid_fraction: 0.01           # of training clips, to watch progress
+  warsh_weight: 3.0              # Warsh clips are seen this many times per epoch
+  iqraeval: false                # Iqra'Eval: Quranic sentences read by ordinary people (see full.yaml)
+  basmala_detection: auto        # auto = listen to each ayah-1 recording for an extra basmala/isti'adha
+  download_workers: 32           # parallel connections (each reuses its connection)
+  prepare_workers: 12
+
+augment:                         # makes studio audio sound like a phone in a room
+  start_after_steps: 3000       # clean audio first: the model learns which sounds are which letters
+  speeds: [0.9, 1.0, 1.1]
+  speed_prob: 0.6
+  tempo_prob: 0.5                # same pitch, different tempo: fast review (hadr) to slow tartil
+  tempo_range: [0.75, 2.5]       # x slower .. x faster (log-uniform)
+  max_letters_per_second: 12     # cap per clip; the model reads at most ~19 letters/s
+  gain_db: [-12, 6]
+  noise_prob: 0.5
+  noise_snr_db: [8, 35]
+  reverb_prob: 0.35
+  reverb_rt60: [0.15, 0.7]
+  lowpass_prob: 0.35
+  lowpass_hz: [3400, 7500]
+
+spec_augment:
+  freq_masks: 2
+  freq_mask_max: 20              # mel bins
+  time_masks: 6
+  time_mask_max: 40              # frames (10 ms each)
+  time_mask_ratio: 0.05          # one mask covers at most this fraction of a clip
+
+model:                           # ~10M parameters (~10 MB int8)
+  d_model: 256
+  num_layers: 6
+  num_heads: 4
+  ff_mult: 4
+  conv_kernel: 31
+  dropout: 0.1
+  subsampling_channels: 192
+
+train:
+  epochs: 12
+  max_batch_seconds: 600         # audio seconds per batch (padded); lower it if the GPU runs out of memory
+  lr: 1.0e-3
+  warmup_steps: 500
+  min_lr_ratio: 0.03             # cosine decay ends at lr * this
+  weight_decay: 1.0e-3
+  grad_clip: 5.0
+  precision: bf16                # bf16 | fp16 | fp32
+  num_workers: 12                # CPU processes decoding/augmenting audio
+  log_every_steps: 50
+  eval_every_steps: 1500
+  keep_checkpoints: 6
+  checkpoint_minutes: 10         # also save every 10 min (a closed window loses at most this)
+  seed: 42
+
+export:
+  average_last: 4                # average the last N checkpoints (usually a bit better)
+  quantize: int8                 # int8 | none
+  parity_clips: 40               # test clips decoded by both PyTorch and sherpa-onnx to compare

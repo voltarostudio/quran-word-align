@@ -1,0 +1,15 @@
+# PyTorch with CUDA for an RTX 50-series (Blackwell) GPU: install it first, separately:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu130
+numpy
+soundfile        # reads the everyayah MP3s (libsndfile 1.1+)
+soxr             # high-quality resampling
+scipy            # augmentation filters
+pyyaml
+pyarrow          # reads the Iqra'Eval and tlog parquet files
+rapidfuzz        # fast edit distance (checking tlog labels)
+onnx
+onnxruntime      # int8 quantization
+sherpa-onnx      # the phone's speech engine: parity checks, evaluation, basmala detection
+# optional: torchaudio (only for tests/test_features.py), psutil (CPU and RAM in the dashboard),
+#           sounddevice (listen.py --record: test the model on your voice),
+#           huggingface_hub (hf auth login: gated datasets such as tarteel-ai/tlog)

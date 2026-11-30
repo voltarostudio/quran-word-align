@@ -1,0 +1,72 @@
+# Ten-minute check that everything is installed and wired up (tiny data, tiny model).
+
+name: smoke
+
+paths:
+  data_dir: data
+  run_dir: runs/smoke
+  warsh_text: ../app/src/main/assets/quran/ayas.txt
+  app_assets: runs/smoke/app_assets   # don't overwrite the app's model
+
+data:
+  hafs_reciters: [Alafasy_64kbps, Husary_64kbps]
+  warsh_reciters: [warsh/warsh_yassin_al_jazaery_64kbps]
+  test_reciters: [Hani_Rifai_64kbps]
+  warsh_test_surahs: [112]
+  surahs: [1, 108, 109, 110, 111, 112, 113, 114]
+  max_hours_per_reciter: null
+  min_duration: 0.8
+  max_duration: 30.0
+  valid_fraction: 0.1
+  warsh_weight: 2.0
+  basmala_detection: "off"
+  download_workers: 16
+  prepare_workers: 4
+
+augment:
+  speeds: [0.9, 1.0, 1.1]
+  speed_prob: 0.3
+  gain_db: [-6, 3]
+  noise_prob: 0.2
+  noise_snr_db: [15, 35]
+  reverb_prob: 0.1
+  reverb_rt60: [0.15, 0.4]
+  lowpass_prob: 0.1
+  lowpass_hz: [4000, 7500]
+
+spec_augment:
+  freq_masks: 1
+  freq_mask_max: 10
+  time_masks: 2
+  time_mask_max: 20
+  time_mask_ratio: 0.05
+
+model:
+  d_model: 96
+  num_layers: 3
+  num_heads: 4
+  ff_mult: 2
+  conv_kernel: 15
+  dropout: 0.0
+  subsampling_channels: 64
+
+train:
+  epochs: 60
+  max_batch_seconds: 120
+  lr: 3.0e-3
+  warmup_steps: 50
+  min_lr_ratio: 0.1
+  weight_decay: 1.0e-4
+  grad_clip: 5.0
+  precision: fp32
+  num_workers: 2
+  log_every_steps: 20
+  eval_every_steps: 200
+  keep_checkpoints: 3
+  checkpoint_minutes: 10         # also save every 10 min (a closed window loses at most this)
+  seed: 1
+
+export:
+  average_last: 1
+  quantize: int8
+  parity_clips: 10

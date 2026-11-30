@@ -1,0 +1,79 @@
+# Our own listening model, trained from scratch (train/DECISIONS.md). For the PC (WSL), with job 2's code
+# tree (upstream + job 2's recorded-noise audio.py). Data: train/prepare_clips.py writes /data/ear.
+
+name: ear
+
+paths:
+  data_dir: /data/ear
+  run_dir: /data/ear/runs/ear
+  warsh_text: unused        # labels are already in the manifests
+  app_assets: /data/ear/runs/ear/app_assets   # export.py copies here, into no app
+
+data:
+  hafs_reciters: []
+  warsh_reciters: []
+  test_reciters: []          # the test split is already in manifests/ear/test.jsonl
+  warsh_test_surahs: []
+  surahs: all
+  max_hours_per_reciter: null
+  min_duration: 0.8
+  max_duration: 450.0
+  valid_fraction: 0.005
+  warsh_weight: 1.0          # the riwayat are balanced in the clip list itself (manifest.py)
+  basmala_detection: "off"
+
+augment:
+  start_after_steps: 3000    # clean audio first, as upstream: the model learns which sounds are which letters
+  speeds: [0.9, 1.0, 1.1]
+  speed_prob: 0.6
+  tempo_prob: 0.5
+  tempo_range: [0.75, 2.5]
+  max_letters_per_second: 12
+  gain_db: [-12, 6]
+  noise_prob: 0.6
+  noise_snr_db: [0, 30]
+  noise_root: /data/noise    # MUSAN (CC BY 4.0), DEMAND (CC BY 4.0), RIRS_NOISES (Apache 2.0), from job 2
+  noise_kinds:      [crowd, noise, place, hum, colored]
+  noise_kind_probs: [0.3, 0.2,   0.3,   0.1, 0.1]
+  reverb_prob: 0.4
+  real_rir_prob: 0.7
+  reverb_rt60: [0.15, 0.8]
+  lowpass_prob: 0.4
+  lowpass_hz: [3400, 7500]
+
+spec_augment:
+  freq_masks: 2
+  freq_mask_max: 24
+  time_masks: 8
+  time_mask_max: 40
+  time_mask_ratio: 0.05
+
+model:                       # upstream's full model, ~16M parameters, the same interface as quran-asr-tiny
+  d_model: 320
+  num_layers: 6
+  num_heads: 5
+  ff_mult: 4
+  conv_kernel: 31
+  dropout: 0.1
+  subsampling_channels: 256
+
+train:
+  epochs: 14                 # ~1,880 h a pass: about 26,000 h heard, like upstream's 24,000
+  max_batch_seconds: 420
+  lr: 4.0e-4
+  warmup_steps: 500
+  min_lr_ratio: 0.02
+  weight_decay: 1.0e-3
+  grad_clip: 5.0
+  precision: bf16
+  num_workers: 10
+  log_every_steps: 100
+  eval_every_steps: 2000
+  keep_checkpoints: 8
+  checkpoint_minutes: 10
+  seed: 42
+
+export:
+  average_last: 6
+  quantize: int8
+  parity_clips: 60
