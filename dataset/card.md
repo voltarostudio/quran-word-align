@@ -48,8 +48,8 @@ What changed in each version: [CHANGELOG](https://github.com/voltarostudio/quran
   (`<audio_folder><surah:03>.mp3`).
 - **Words** are numbered as the King Fahd Complex's mushaf of the riwayah numbers them, from 1 in each
   ayah; **ayahs** as that mushaf counts them (Hafs and Shu'bah 6,236, al-Bazzi 6,220, al-Susi 6,218, al-Duri
-  6,217, Warsh and Qalun 6,214; but in Hafs, Shu'bah and al-Bazzi, al-Fatiha does not count the basmala as
-  an ayah).
+  6,217, Warsh and Qalun 6,214). Al-Fatiha's basmala is its first ayah in Hafs, Shu'bah and al-Bazzi, and
+  not an ayah in the others.
 - **A word starts** where its first letter is heard; after a pause, where the voice comes back. It
   **ends** where the next word starts, or where the voice stops if the reciter pauses first.
 - **Confidence**, from 0 to 1, is how clearly the model heard the word's letters where they were placed.
@@ -106,7 +106,8 @@ ayahs (of {compared}) are listed in `differs-from-mp3quran.csv`.
 **Version 1.0** (21 Hafs reciters) was aligned in mp3quran's ayah windows, and so went wrong wherever
 those windows are off; version 2.0 finds the ayahs itself, adds confidence, Warsh and Qalun; version
 3.0 has every mp3quran recording with ayah timings in these riwayat, mujawwad ones too, ayah timings
-of its own, and words checked by ear.
+of its own, and words checked by ear; version 3.6 adds Shu'bah, al-Bazzi, al-Susi and al-Duri, and
+recordings mp3quran gives no ayah timings for.
 
 ## Credit and licence
 

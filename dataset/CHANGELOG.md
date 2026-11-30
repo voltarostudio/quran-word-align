@@ -3,6 +3,14 @@
 What changed in each version of the dataset. What the files hold, and the licence, are in the
 [dataset card](README.md).
 
+## v3.6 — Four more riwayat, 28 more recitations
+
+- 139 recitations, up from 111.
+- Four riwayat new to the dataset: Shu'bah (2 recitations), al-Bazzi (2), al-Susi (1) and al-Duri of Abu Amr (6). Each is timed on the King Fahd Complex's mushaf of that riwayah, and its words file is included (`shubah-words.json`, `bazzi-words.json`, `susi-words.json`, `duri-words.json`).
+- More Warsh (13, up from 5) and Qalun (12, up from 3).
+- 24 of the new recordings have no ayah timings at mp3quran. Their ayahs are found from the audio as for the others. In `quality.csv` their `agree_with_mp3quran_pct` is empty, and the card's table says "no ayah timings".
+- Marwan al-Akri (Qalun): mp3quran's files 106, 107 and 108 hold surahs 107, 108 and 106. They are left out.
+
 ## v3.5 — A truer voice check
 
 - A clip pasted across a reciter's files is judged as one, by all its copies, so that no single copy near the line decides it.

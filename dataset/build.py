@@ -24,6 +24,7 @@ from pathlib import Path
 import shutil
 import statistics
 import sys
+import urllib.parse
 import urllib.request
 import zipfile
 
@@ -94,7 +95,9 @@ def all_reciters(aligned: Path) -> dict[int, tuple[str, str, str]]:
         if not riwayah or read_id not in eng:
             continue
         name, kind, server = eng[read_id]
-        slug = server.rstrip("/").split("/audio/")[-1].split("/")[0]
+        # cdn.mp3quran.net/audio/<slug>/r1/, or an older server's serverN.mp3quran.net/<slug>/<riwayah>/
+        path = urllib.parse.urlparse(server).path
+        slug = (path.split("/audio/", 1)[1] if "/audio/" in path else path).strip("/").split("/")[0]
         extra = "mujawwad" if "المجود" in rewaya else ("" if riwayah == "hafs" else riwayah)
         if extra:
             slug, name = f"{slug}-{extra}", f"{name} ({extra.title()})"
