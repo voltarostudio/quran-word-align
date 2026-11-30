@@ -29,28 +29,46 @@ VALID_FRACTION = 0.005
 SEED = 1447
 
 
+def ffmpeg_cut(mp3, start, seconds):
+    """The same cut through ffmpeg, for the few mp3s libsndfile cannot open or seek in."""
+    import subprocess
+    import numpy as np
+    out = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{start:.3f}", "-t", f"{seconds:.3f}", "-i", mp3,
+                          "-f", "f32le", "-ac", "1", "-ar", str(audio.SAMPLE_RATE), "-"], capture_output=True, check=True)
+    return np.frombuffer(out.stdout, dtype=np.float32)
+
+
 def cut_one(job):
     """Seek to each ayah of one surah file and write its clip; return (row, path, seconds) for each."""
     mp3, out_dir, rows = job
     os.makedirs(out_dir, exist_ok=True)
-    done = []
-    with audio.quiet_decoder(), sf.SoundFile(mp3) as f:
-        sr = f.samplerate
-        for r in rows:
-            p = os.path.join(out_dir, f"{int(r['surah']):03d}{int(r['ayah']):03d}.flac")
-            if not os.path.exists(p):
-                a = max(0, int((int(r["start_ms"]) / 1000 - PAD) * sr))
-                n = int((int(r["end_ms"]) / 1000 + PAD) * sr) - a
-                f.seek(a)
-                wave = f.read(n, dtype="float32", always_2d=True)
+    todo = []
+    for r in rows:
+        p = os.path.join(out_dir, f"{int(r['surah']):03d}{int(r['ayah']):03d}.flac")
+        start = max(0.0, int(r["start_ms"]) / 1000 - PAD)
+        todo.append((r, p, start, int(r["end_ms"]) / 1000 + PAD - start))
+    try:
+        with audio.quiet_decoder(), sf.SoundFile(mp3) as f:
+            sr = f.samplerate
+            for r, p, start, seconds in todo:
+                if os.path.exists(p):
+                    continue
+                f.seek(int(start * sr))
+                wave = f.read(int(seconds * sr), dtype="float32", always_2d=True)
                 if len(wave) == 0:
                     continue
                 wave = audio.to_mono(wave)
                 if sr != audio.SAMPLE_RATE:
                     wave = soxr.resample(wave, sr, audio.SAMPLE_RATE, quality="HQ")
                 sf.write(p, wave, audio.SAMPLE_RATE)
-            done.append((r, p, sf.info(p).duration))
-    return done
+    except Exception as err:  # noqa: BLE001 (libsndfile raises a bare internal error on some files)
+        print(f"  {mp3}: {type(err).__name__}, cut with ffmpeg", flush=True)
+        for r, p, start, seconds in todo:
+            if not os.path.exists(p):
+                wave = ffmpeg_cut(mp3, start, seconds)
+                if len(wave):
+                    sf.write(p, wave, audio.SAMPLE_RATE)
+    return [(r, p, sf.info(p).duration) for r, p, *_ in todo if os.path.exists(p)]
 
 
 def main():
