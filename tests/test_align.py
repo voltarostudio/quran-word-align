@@ -359,3 +359,20 @@ def test_riwayah_words():
         words = mushaf_words(r)
         assert len(words) == counts[r], r
         assert all(letters(t) for ws in words.values() for _, t in ws), r
+
+
+def test_surah_read_by_another_reciter():
+    """mp3quran completes some recitations with a surah by another reciter. A file is marked 0 only when the
+    middle of it is unlike the reciter and clearly like another one, so that the reciter's own noisy
+    recording (Muhammad Khalil, ar-Ra'd) is never put down to someone else."""
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).parent.parent / "dataset"))
+    from build import surah_own_voice
+    row = {"first_word_ms": 500}
+    assert surah_own_voice(row, None) == 1                                                     # starts like the rest
+    assert surah_own_voice(row, {"start": 0.2, "middle": 0.89, "like": 0.5}) == 1              # another clip, then the reciter
+    assert surah_own_voice(row, {"start": 0.15, "middle": 0.27, "like": 0.79}) == 0            # al-Minshawi in al-Suwayid's
+    assert surah_own_voice(row, {"start": 0.28, "middle": 0.43, "like": 0.82}) == 0            # and in bin Humaid's
+    assert surah_own_voice(row, {"start": 0.35, "middle": 0.38, "like": 0.42}) is None         # noisy, like no one else
+    assert surah_own_voice({"first_word_ms": None}, None) is None                              # not heard

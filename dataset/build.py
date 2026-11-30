@@ -69,6 +69,7 @@ RECITERS = {
     270: ("qalun", "husary-qalun", "Mahmoud Khalil Al-Husary (Qalun)"),
     208: ("qalun", "dokali-alim", "Al-Dokali Muhammad Al-Alim (Qalun)"),
 }
+OWN_READER, CLEARER = 0.45, 0.20   # see surah_own_voice()
 RIWAYAH_NAMES = {"hafs": "Hafs", "warsh": "Warsh", "qalun": "Qalun", "shubah": "Shu'bah", "bazzi": "Al-Bazzi",
                  "susi": "Al-Susi", "duri": "Al-Duri"}
 RIWAYAH_NAMES_AR = {"hafs": "حفص", "warsh": "ورش", "qalun": "قالون", "shubah": "شعبة", "bazzi": "البزي",
@@ -159,6 +160,21 @@ def reciter_starts(row: dict) -> int | None:
     return min(start, first) if first is not None else start     # never into the reciter's own words
 
 
+def surah_own_voice(row: dict, looked: dict | None) -> int | None:
+    """1 when the surah's file is read in the reciter's own voice, 0 when by another reciter (mp3quran
+    completes some recitations so), None when it cannot be told. `looked` is dataset/surah_voice.py's entry
+    for the file, given only where its start was unlike the reciter's other files. A 0 needs the middle of
+    the file unlike the reciter (under OWN_READER) and clearly more like another one (by CLEARER), so that a
+    noisy recording of the reciter, like no one, is not taken for another reader."""
+    if row.get("first_word_ms") is None:
+        return None
+    if looked is None or looked["middle"] >= OWN_READER:
+        return 1
+    if looked["like"] - looked["middle"] >= CLEARER:
+        return 0
+    return None
+
+
 def in_own_voice(places: dict, heard: dict, audio: Path) -> None:
     """Marks each file's basmala and isti'adha as in the reciter's own voice (1) or another's (0), and
     drops the reciter's basmala or isti'adha when the chosen clip is in another's (each is chosen again
@@ -192,7 +208,7 @@ def in_own_voice(places: dict, heard: dict, audio: Path) -> None:
 
 
 def build(aligned: Path, mp3quran: Path, audio: Path, out: Path, version: str, basmala: Path | None = None,
-          voices: Path | None = None) -> None:
+          voices: Path | None = None, surah_voices: Path | None = None) -> None:
     reads = mp3quran_reads()
     if out.exists():
         shutil.rmtree(out)
@@ -288,10 +304,18 @@ def build(aligned: Path, mp3quran: Path, audio: Path, out: Path, version: str, b
         opened = [(slug, int(surah), row) for i, slug in present
                   for surah, row in sorted(places[i].get("openings", {}).items(), key=lambda kv: int(kv[0]))]
         fields = ["has_istiadha", "has_basmala", "basmala_own_voice", "istiadha_own_voice", "first_word_ms", "istiadha_end_ms",
-                  "reciter_starts_ms"]
-        write_csv("openings.csv", [{"reciter": slug, "surah": surah, **{k: row.get(k) for k in fields[:-1]},
-                                    "reciter_starts_ms": reciter_starts(row) if heard else None}
-                                   for slug, surah, row in opened], ["reciter", "surah", *fields])
+                  "reciter_starts_ms", "surah_own_voice", "surah_read_like"]
+        readers = json.loads(surah_voices.read_text()) if surah_voices and surah_voices.exists() else None
+        slugs = {str(i): slug for i, (_, slug, _) in everyone.items()}
+        rows = []
+        for i, slug in present:
+            for surah, row in sorted(places[i].get("openings", {}).items(), key=lambda kv: int(kv[0])):
+                looked = (readers or {}).get(i, {}).get(surah)
+                own = surah_own_voice(row, looked) if readers is not None else None
+                rows.append({"reciter": slug, "surah": int(surah), **{k: row.get(k) for k in fields[:6]},
+                             "reciter_starts_ms": reciter_starts(row) if heard else None, "surah_own_voice": own,
+                             "surah_read_like": slugs.get(looked["like_read"]) if own == 0 else None})
+        write_csv("openings.csv", rows, ["reciter", "surah", *fields])
         write_csv("basmala_words.csv", [{"reciter": slug, "surah": surah, "word": w, "start_ms": a, "end_ms": b, "confidence": c,
                                          "own_voice": row.get("basmala_own_voice")}
                                         for slug, surah, row in opened for w, a, b, c in (lit_basmala(row) or [])],
@@ -345,8 +369,9 @@ def main() -> None:
     p.add_argument("--version", default="2.0")
     p.add_argument("--basmala", type=Path, help="each reciter's basmala and isti'adha, from dataset/basmala.py")
     p.add_argument("--voices", type=Path, help="whose voice says each basmala, from dataset/voice.py")
+    p.add_argument("--surah-voices", type=Path, help="files read by another reciter, from dataset/surah_voice.py")
     a = p.parse_args()
-    build(a.aligned, a.mp3quran, a.audio, a.out, a.version, a.basmala, a.voices)
+    build(a.aligned, a.mp3quran, a.audio, a.out, a.version, a.basmala, a.voices, a.surah_voices)
 
 
 if __name__ == "__main__":

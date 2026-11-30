@@ -3,6 +3,12 @@
 What changed in each version of the dataset. What the files hold, and the licence, are in the
 [dataset card](README.md).
 
+## v3.7 — Surahs read by another reciter
+
+- mp3quran completes some recitations with a surah by another reciter, under the reciter's name. 12 such files were found by voice in 7 recitations, for example al-Minshawi in four surahs of Ahmad Talib bin Humaid's.
+- `openings.csv`: new columns `surah_own_voice` (1, 0, or empty when it cannot be told) and `surah_read_like`, the reciter in this dataset whose voice a 0 is most like.
+- Their words are still timed, on the audio as it is.
+
 ## v3.6 — Four more riwayat, 28 more recitations
 
 - 139 recitations, up from 111.

@@ -6,7 +6,7 @@
 #
 # VERSION: 3.5 and so on. Its title and notes are its section in dataset/CHANGELOG.md ("## vVERSION — title"),
 # written first: what is new only, the licence and sources being on the dataset card. The inputs are taken from $V3 (default
-# ~/quran-word-align-v3): aligned/, places.json and voices.json there (links or copies of the latest).
+# ~/quran-word-align-v3): aligned/, places.json, voices.json and surah-voices.json there (links or copies of the latest).
 set -eu
 VERSION=$1
 REPO=${0:A:h:h}
@@ -31,7 +31,7 @@ $PY -m pytest -q tests/
 
 echo "building $NAME"
 $PY dataset/build.py $V3/aligned $MP3QURAN $AUDIO $OUT --version $VERSION \
-    --basmala $V3/places.json --voices $V3/voices.json > $V3/build-$VERSION.log 2>&1
+    --basmala $V3/places.json --voices $V3/voices.json --surah-voices $V3/surah-voices.json > $V3/build-$VERSION.log 2>&1
 cmp -s dataset/README.md $OUT/README.md
 
 sed -i '' "s/dataset-v[0-9][0-9.]*[0-9]/dataset-v$VERSION/g" README.md
