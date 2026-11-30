@@ -3,7 +3,7 @@
 What changed in each version of the `quran-word-align` tool. The dataset has its own
 [changelog](dataset/CHANGELOG.md).
 
-## Unreleased
+## 0.4.0 — Four more riwayat
 
 - **Four more riwayat:** Shu'bah, al-Bazzi, al-Susi and al-Duri (of Abu Amr), on the King Fahd Complex's mushaf of each (`--riwayah shubah|bazzi|susi|duri`).
 - **mp3quran.net:** every recording is listed and can be aligned, not only those with mp3quran's ayah timings, since the ayahs are found from the audio. A riwayah is taken by its full name, so al-Duri of al-Kisa'i, or Warsh by way of al-Asbahani, is never aligned on another mushaf.

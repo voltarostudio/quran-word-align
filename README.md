@@ -9,8 +9,8 @@ recording. It runs on a laptop without a GPU, or in the browser. [العربية
 - **[Try it in your browser](https://voltarostudio.github.io/quran-word-align/)**: pick a reciter from
   mp3quran.net or a recording of your own, watch the words light up, download the timings. Nothing is
   uploaded.
-- **[The dataset](https://github.com/voltarostudio/quran-word-align/releases/tag/dataset-v3.6)**: 111
-  recitations from mp3quran.net (103 Hafs, 5 Warsh, 3 Qalun), already timed word by word, with each
+- **[The dataset](https://github.com/voltarostudio/quran-word-align/releases/tag/dataset-v3.6)**: 139
+  recitations from mp3quran.net (103 Hafs, 13 Warsh, 12 Qalun, 6 al-Duri, 2 Shu'bah, 2 al-Bazzi, 1 al-Susi), already timed word by word, with each
   reciter's own basmala and isti'adha, the basmala's words in each surah's file, whose voice says each file's basmala and isti'adha, and how each file opens, CC-BY 4.0.
   [What is in it](dataset/README.md). Also on
   [Hugging Face](https://huggingface.co/datasets/voltarostudio/quran-word-timings-mp3quran).
@@ -24,7 +24,7 @@ word of the mushaf as the reciter reads it.
   itself; ayah timings are optional.
 - **It knows where a recording begins**: leave the surah out and it is found from what is heard (the
   surah was right for all 224 recordings we tried, [eval/DETECT.md](eval/DETECT.md)).
-- **Hafs, Warsh and Qalun**, each on the King Fahd Complex's own text of that riwayah. The riwayah you
+- **Seven riwayat: Hafs, Shu'bah, Warsh, Qalun, al-Bazzi, al-Susi and al-Duri (of Abu Amr)**, each on the King Fahd Complex's own text of that riwayah. The riwayah you
   say: it cannot be told reliably from the sound, since the riwayat share the mushaf's letters and the
   model leans to Hafs where they differ ([eval/DETECT.md](eval/DETECT.md)).
 - **A confidence for every word**, so you know which timings to trust and which to check.
@@ -46,7 +46,7 @@ quran-word-align file recitation.mp3                    # where it begins, found
 quran-word-align file juz30.mp3 78                      # several surahs in a row, from an-Naba'
 quran-word-align file part.mp3 36 --from-ayah 13        # part of a surah
 quran-word-align ayahs everyayah/Alafasy_128kbps/       # one file per ayah: 001001.mp3, 001002.mp3, ...
-quran-word-align file mulk.mp3 67 --riwayah warsh       # Warsh, or qalun
+quran-word-align file mulk.mp3 67 --riwayah warsh       # Warsh; or qalun, shubah, bazzi, susi, duri
 quran-word-align file fatiha.mp3 1 --format json,srt,vtt
 quran-word-align reads                                  # mp3quran.net recordings, with their ids
 quran-word-align mp3quran 118 1 112                     # al-Fatiha and al-Ikhlas of recording 118
@@ -178,8 +178,8 @@ belong to their sources (mp3quran.net and others); this repository holds none.
 
 - **[جرّبها في متصفحك](https://voltarostudio.github.io/quran-word-align/):** اختر قارئًا من mp3quran.net
   أو تلاوةً من جهازك، فترى الكلمات تُعلَّم مع القراءة، ثم نزّل توقيتها. لا يُرفع تسجيلك إلى أي مكان.
-- **[مجموعة البيانات](https://github.com/voltarostudio/quran-word-align/releases/tag/dataset-v3.6):** ١١١ ختمةً من
-  mp3quran.net بروايات حفص وورش وقالون، موقّتةٌ كلمةً كلمة، ومعها بسملة كل قارئ واستعاذته بصوته، وكلمات البسملة في ملف كل سورة، وهل بسملة كل ملف وتعوّذه بصوت قارئه، وكيف يبدأ كل ملف، ومباحةٌ برخصة CC-BY 4.0.
+- **[مجموعة البيانات](https://github.com/voltarostudio/quran-word-align/releases/tag/dataset-v3.6):** ١٣٩ ختمةً من
+  mp3quran.net بروايات حفص وشعبة وورش وقالون والبزّي والسوسي والدوري، موقّتةٌ كلمةً كلمة، ومعها بسملة كل قارئ واستعاذته بصوته، وكلمات البسملة في ملف كل سورة، وهل بسملة كل ملف وتعوّذه بصوت قارئه، وكيف يبدأ كل ملف، ومباحةٌ برخصة CC-BY 4.0.
   وهي على [Hugging Face](https://huggingface.co/datasets/voltarostudio/quran-word-timings-mp3quran) أيضًا.
 
 ### ما تفعله
@@ -187,7 +187,7 @@ belong to their sources (mp3quran.net and others); this repository holds none.
 - **تقبل سورةً كاملة، أو جزءًا من سورة، أو سورًا متتابعة كجزء عمّ، أو ملفًّا لكل آية،** وتجد مواضع
   الآيات بنفسها، فلا تحتاج إلى توقيتٍ للآيات.
 - **تعرف من أين يبدأ التسجيل** إن لم تذكر السورة. وأصابت السورة في التسجيلات الـ٢٢٤ التي جرّبناها كلها.
-- **تدعم روايات حفص وورش وقالون،** على نصّ مجمع الملك فهد لكل رواية. والرواية تذكرها أنت: لا تُعرف من
+- **تدعم سبع روايات: حفص وشعبة وورش وقالون والبزّي والسوسي والدوري (عن أبي عمرو)،** على نصّ مجمع الملك فهد لكل رواية. والرواية تذكرها أنت: لا تُعرف من
   الصوت معرفةً يُوثق بها، لأن الروايات تشترك في حروف المصحف، والنموذج يميل إلى حفص حيث تختلف.
 - **تعطي كلَّ كلمةٍ درجةَ ثقة** من صفرٍ إلى واحد، فتعرف أيَّ توقيتٍ تطمئن إليه وأيَّه تراجعه.
 - **تتابع القارئ إن رجع** فأعاد كلمات، فتذكر الكلمات المعادة مرةً ثانية بترتيب سماعها.
@@ -205,7 +205,7 @@ quran-word-align file recitation.mp3                  # تعرف الأداة م
 quran-word-align file juz30.mp3 78                    # سورٌ متتابعة، أولها النبأ
 quran-word-align file part.mp3 36 --from-ayah 13      # جزءٌ من سورة
 quran-word-align ayahs everyayah/Alafasy_128kbps/     # ملفٌّ لكل آية: 001001.mp3 وهكذا
-quran-word-align file mulk.mp3 67 --riwayah warsh     # برواية ورش، أو qalun لقالون
+quran-word-align file mulk.mp3 67 --riwayah warsh     # برواية ورش؛ وqalun وshubah وbazzi وsusi وduri للباقية
 quran-word-align mp3quran 118 1 112                   # الفاتحة والإخلاص من تسجيلات mp3quran
 ```
 
