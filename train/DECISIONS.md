@@ -55,13 +55,27 @@ we measured with.
 
 It replaces quran-asr-tiny only if all of these hold:
 
-1. On the held-out recitations, letter error no higher than quran-asr-tiny's (ibrahim-asiri 1.78%, kazabri
-   4.34%), and no worse in held-out noise (job 2's table).
+1. On the same held-out clips, letter error no higher than quran-asr-tiny's, riwayah by riwayah, and no
+   worse in held-out noise (job 2's table). quran-asr-tiny on them (`baseline.py`, 2026-11-30):
+
+   | riwayah | test (whole recitations) | measured (job 1's ayahs) |
+   |---|---|---|
+   | Hafs | 3.10% | 2.24% |
+   | Warsh | 1.99% | 2.19% |
+   | Qalun | 2.35% | 1.82% |
+   | al-Duri | 2.20% | 1.87% |
+   | Shu'bah | 1.49% | 1.41% |
+   | al-Bazzi | 1.96% | 1.88% |
+   | al-Susi | 1.60% | 1.24% |
+
+   These flatter quran-asr-tiny: the clips are cut where it placed the ayahs. The comparison is fair only
+   on Basel's gold ayahs and in noise, so those two decide when the letter errors are close.
 2. With quran-word-align, the 40 gold ayahs' word starts against Basel's ear are as good (81% within
    50 ms).
 3. Rebuilding the dataset with it does not lower confidence or the share of ayahs placed, on 20 reciters.
 4. For the riwayat quran-asr-tiny never learned (Qalun, al-Duri, al-Susi, al-Bazzi, Shu'bah), letter error
-   is lower than its error there.
+   is lower than its error there. It reads them nearly as well as Hafs (table above), since the riwayat
+   share most letters; the gain we expect is in the words where they differ.
 
 ## 5. Where it runs
 
