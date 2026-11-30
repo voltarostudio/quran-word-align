@@ -15,11 +15,11 @@ configs:
   data_files: words.csv
 ---
 
-# Quran word timings on mp3quran.net recordings (v3.5)
+# Quran word timings on mp3quran.net recordings (v3.6)
 
-When each word of the Quran starts and ends in 111 recitations from
+When each word of the Quran starts and ends in 139 recitations from
 [mp3quran.net](https://www.mp3quran.net): 103 in the reading of Hafs (some of them mujawwad),
-5 of Warsh and 3 of Qalun, about 8.86 million timed words. With them an app can light up each word of the mushaf as the reciter
+13 of Warsh, 12 of Qalun, 2 of Shu'bah, 2 of Al-Bazzi, 1 of Al-Susi, 6 of Al-Duri, about 11.07 million timed words. With them an app can light up each word of the mushaf as the reciter
 reads it, cut a recitation word by word, or subtitle it.
 
 The timings are ours, made with [quran-word-align](https://github.com/voltarostudio/quran-word-align),
@@ -42,13 +42,14 @@ What changed in each version: [CHANGELOG](https://github.com/voltarostudio/quran
 | `basmala_words.csv` | the basmala's four words in each surah's file that opens with one, `reciter, surah, word, start_ms, end_ms, confidence, own_voice` (word 1 to 4: بسم، الله، الرحمن، الرحيم), to light them as they are heard: given only where each word is heard clearly (confidence 0.5 or more, 0.75 on average) and the four end before ayah 1, so a light never runs ahead of the voice; other files are left out. `own_voice` is as `basmala_own_voice` in `openings.csv`: the words are given either way, as they time the file's audio whoever says it |
 | `quality.csv` | the table below |
 | `differs-from-mp3quran.csv` | ayahs we place outside mp3quran's ayah timing, to check |
-| `hafs-words.json`, `warsh-words.json`, `qalun-words.json` | the words: `{"surah:ayah": [[word, text], ...]}`, the King Fahd Complex's text of each riwayah |
+| `<riwayah>-words.json` (`hafs`, `warsh`, `qalun`, `shubah`, `bazzi`, `susi`, `duri`) | the words: `{"surah:ayah": [[word, text], ...]}`, the King Fahd Complex's text of each riwayah |
 
 - **Times** are milliseconds from the start of the surah's recording on mp3quran.net
   (`<audio_folder><surah:03>.mp3`).
 - **Words** are numbered as the King Fahd Complex's mushaf of the riwayah numbers them, from 1 in each
-  ayah; **ayahs** as that mushaf counts them (Warsh and Qalun count 6,214, and their al-Fatiha does not
-  count the basmala as an ayah).
+  ayah; **ayahs** as that mushaf counts them (Hafs and Shu'bah 6,236, al-Bazzi 6,220, al-Susi 6,218, al-Duri
+  6,217, Warsh and Qalun 6,214). Al-Fatiha's basmala is its first ayah in Hafs, Shu'bah and al-Bazzi, and
+  not an ayah in the others.
 - **A word starts** where its first letter is heard; after a pause, where the voice comes back. It
   **ends** where the next word starts, or where the voice stops if the reciter pauses first.
 - **Confidence**, from 0 to 1, is how clearly the model heard the word's letters where they were placed.
@@ -123,6 +124,7 @@ Reciter by reciter, on the whole dataset:
 | Khalid Abdulkafi | Hafs | 114 | 100.0% | 0.83 | 80.4% | 98.27% |
 | Khalifa Altunaiji | Hafs | 114 | 100.0% | 0.84 | 83.0% | 99.28% |
 | Dawood Hamza | Hafs | 114 | 100.0% | 0.85 | 81.6% | 97.69% |
+| Rachid Belalya (Warsh) | Warsh | 114 | 100.0% | 0.83 | 82.8% | no ayah timings |
 | Sahl Yassin | Hafs | 114 | 100.0% | 0.85 | 81.1% | 97.69% |
 | Zaki Daghistani | Hafs | 114 | 100.0% | 0.84 | 84.4% | 98.91% |
 | Shirazad Taher | Hafs | 114 | 100.0% | 0.83 | 79.6% | 99.15% |
@@ -135,11 +137,13 @@ Reciter by reciter, on the whole dataset:
 | Abdelbari Al-Toubayti | Hafs | 114 | 100.0% | 0.83 | 78.3% | 99.01% |
 | Abdulbari Mohammad | Hafs | 114 | 100.0% | 0.83 | 82.1% | 99.45% |
 | Abdulbasit Abdulsamad (Mujawwad) | Hafs | 114 | 100.0% | 0.83 | 87.9% | 97.93% |
+| Abdulbasit Abdulsamad (Warsh) | Warsh | 114 | 100.0% | 0.85 | 86.0% | no ayah timings |
 | Abdul Aziz Al-Ahmad | Hafs | 114 | 100.0% | 0.88 | 84.9% | 97.43% |
 | Abdulaziz Az-Zahrani | Hafs | 114 | 100.0% | 0.84 | 81.3% | 96.91% |
 | Abdullah Albuajan | Hafs | 114 | 99.96% | 0.86 | 83.5% | 98.97% |
 | Abdullah Al-Mattrod | Hafs | 114 | 100.0% | 0.85 | 84.6% | 99.17% |
 | Abdullah Khayyat | Hafs | 114 | 100.0% | 0.79 | 68.9% | 99.1% |
+| Abdulrasheed Soufi (Susi) | Al-Susi | 114 | 100.0% | 0.82 | 78.4% | 98.54% |
 | Abdulmohsin Al-Harthy | Hafs | 114 | 100.0% | 0.82 | 77.0% | 99.13% |
 | Abdulmohsen Al-Qasim | Hafs | 114 | 100.0% | 0.86 | 83.6% | 92.1% |
 | Abdulmohsin Al-Obaikan | Hafs | 114 | 99.99% | 0.80 | 71.3% | 98.08% |
@@ -152,21 +156,29 @@ Reciter by reciter, on the whole dataset:
 | Nabil Al Rifay | Hafs | 114 | 100.0% | 0.82 | 78.5% | 98.94% |
 | Neamah Al-Hassan | Hafs | 114 | 100.0% | 0.81 | 74.2% | 98.32% |
 | Hani Arrifai | Hafs | 114 | 99.99% | 0.84 | 81.1% | 99.05% |
+| Waleed Alnaehi (Qalun) | Qalun | 114 | 100.0% | 0.84 | 80.6% | no ayah timings |
+| Mohammad Al-Airawy (Warsh) | Warsh | 114 | 100.0% | 0.83 | 81.8% | no ayah timings |
 | Mohammad Saleh Alim Shah | Hafs | 114 | 100.0% | 0.84 | 80.5% | 99.09% |
 | Mohammad Abdullkarem | Hafs | 114 | 100.0% | 0.87 | 83.0% | 95.04% |
 | Mahmoud Khalil Al-Hussary (Mujawwad) | Hafs | 114 | 100.0% | 0.85 | 91.7% | 99.6% |
 | Mahmoud Ali  Albanna (Mujawwad) | Hafs | 114 | 99.99% | 0.76 | 66.9% | 97.23% |
+| Muftah Alsaltany (Duri) | Al-Duri | 114 | 100.0% | 0.80 | 75.4% | no ayah timings |
 | Maher Al Meaqli (Mujawwad) | Hafs | 114 | 100.0% | 0.86 | 87.3% | 99.84% |
 | Mohammad Saayed (Warsh) | Warsh | 114 | 100.0% | 0.81 | 77.1% | 8.95% |
 | Abdulrahman Alsuwayid | Hafs | 114 | 100.0% | 0.81 | 75.9% | 14.22% |
 | Ahmad Talib bin Humaid | Hafs | 114 | 100.0% | 0.83 | 79.8% | 11.4% |
+| Noreen Mohammad Siddiq (Duri) | Al-Duri | 114 | 100.0% | 0.80 | 74.9% | no ayah timings |
 | Majed Al-Zamil | Hafs | 114 | 100.0% | 0.83 | 78.8% | 94.76% |
 | Khalid Almohana | Hafs | 114 | 100.0% | 0.87 | 88.0% | 95.62% |
+| Ibrahim Aldosari (Warsh) | Warsh | 114 | 100.0% | 0.85 | 86.5% | no ayah timings |
 | Jamaan Alosaimi | Hafs | 114 | 100.0% | 0.83 | 79.2% | 97.64% |
 | Yousef Bin Noah Ahmad | Hafs | 114 | 100.0% | 0.84 | 80.7% | 93.6% |
 | Mohammad Rashad Alshareef | Hafs | 114 | 100.0% | 0.84 | 83.7% | 99.55% |
+| Ahmed Al-trabulsi (Qalun) | Qalun | 114 | 100.0% | 0.85 | 84.8% | no ayah timings |
 | Ahmed Al-trabulsi | Hafs | 114 | 100.0% | 0.83 | 81.2% | 99.36% |
 | Ahmed Amer | Hafs | 114 | 100.0% | 0.85 | 83.8% | 98.52% |
+| Alfateh Alzubair (Duri) | Al-Duri | 114 | 100.0% | 0.80 | 73.5% | no ayah timings |
+| Tareq Abdulgani daawob (Qalun) | Qalun | 114 | 100.0% | 0.85 | 84.8% | no ayah timings |
 | Wadeea Al-Yamani | Hafs | 114 | 99.99% | 0.85 | 84.3% | 99.23% |
 | Raad Al Kurdi | Hafs | 114 | 100.0% | 0.82 | 78.1% | 95.61% |
 | Abdulrahman Aloosi | Hafs | 114 | 100.0% | 0.86 | 85.1% | 98.88% |
@@ -182,24 +194,41 @@ Reciter by reciter, on the whole dataset:
 | Ahmad Al Nufais | Hafs | 114 | 100.0% | 0.83 | 79.0% | 94.15% |
 | Ahmad Deban | Hafs | 114 | 100.0% | 0.82 | 80.6% | 99.29% |
 | Peshawa Qadr Al-Kurdi | Hafs | 114 | 100.0% | 0.84 | 82.0% | 97.82% |
+| Mahmoud Khalil Al-Hussary (Duri) | Al-Duri | 114 | 99.93% | 0.85 | 89.1% | 98.29% |
 | Haitham Aldukhain | Hafs | 114 | 100.0% | 0.83 | 80.1% | 97.71% |
+| Muhammad Abu Sneina (Qalun) | Qalun | 114 | 100.0% | 0.85 | 83.9% | no ayah timings |
+| Mohammed Al-Amin Qeniwa (Qalun) | Qalun | 114 | 100.0% | 0.88 | 88.5% | no ayah timings |
+| Ahmad Deban (Shubah) | Shu'bah | 114 | 99.99% | 0.85 | 83.4% | no ayah timings |
+| Ahmad Deban (Bazzi) | Al-Bazzi | 114 | 100.0% | 0.84 | 82.4% | no ayah timings |
+| Ahmad Deban (Qalun) | Qalun | 114 | 100.0% | 0.83 | 82.1% | no ayah timings |
 | Abdulaziz Alturki | Hafs | 114 | 100.0% | 0.86 | 82.8% | 98.89% |
+| Ahmad Deban (Duri) | Al-Duri | 114 | 100.0% | 0.83 | 81.4% | no ayah timings |
+| Marwan Alakri (Qalun) | Qalun | 111 | 99.02% | 0.81 | 77.8% | no ayah timings |
 | Mustafa Ismail (Mujawwad) | Hafs | 114 | 100.0% | 0.76 | 66.0% | 96.3% |
 | Ahmad Issa Al Maasaraawi | Hafs | 114 | 100.0% | 0.83 | 81.2% | 99.21% |
+| Ibrahim Kshidan (Qalun) | Qalun | 114 | 100.0% | 0.85 | 83.3% | no ayah timings |
 | Sayed Ahmad Hashemi | Hafs | 114 | 100.0% | 0.83 | 81.2% | 99.47% |
 | Khalid Mohammadi | Hafs | 114 | 100.0% | 0.82 | 79.8% | 99.09% |
+| Okasha Kameny (Bazzi) | Al-Bazzi | 114 | 100.0% | 0.82 | 78.6% | 97.38% |
 | Hasan Saleh | Hafs | 114 | 100.0% | 0.84 | 79.7% | 86.29% |
 | Saleh Alshamrani | Hafs | 114 | 100.0% | 0.80 | 72.5% | 96.31% |
+| Ahmad Deban (Warsh) | Warsh | 114 | 100.0% | 0.82 | 78.9% | no ayah timings |
 | Issa Omar Sanankoua | Hafs | 114 | 100.0% | 0.83 | 80.2% | 98.75% |
+| Ali Alhuthaifi (Shubah) | Shu'bah | 114 | 100.0% | 0.82 | 81.5% | 99.87% |
 | Anas Alemadi | Hafs | 114 | 100.0% | 0.85 | 82.1% | 99.34% |
+| Hicham Lharraz (Warsh) | Warsh | 114 | 100.0% | 0.83 | 80.1% | no ayah timings |
+| Saber Abdulhakm (Qalun) | Qalun | 114 | 100.0% | 0.83 | 81.7% | no ayah timings |
+| Saber Abdulhakm (Duri) | Al-Duri | 114 | 100.0% | 0.84 | 81.9% | no ayah timings |
 | Muhammad Burhaji | Hafs | 114 | 100.0% | 0.83 | 79.3% | 98.86% |
 | Hassan Aldaghriri | Hafs | 114 | 100.0% | 0.85 | 83.8% | 99.15% |
+| Abdelmoujib Benkirane (Warsh) | Warsh | 114 | 99.3% | 0.83 | 78.8% | no ayah timings |
+| Mustapha Gharbi (Warsh) | Warsh | 114 | 100.0% | 0.84 | 80.6% | no ayah timings |
 
 "Ayahs where mp3quran puts them": the share of ayahs whose start we found inside the span mp3quran's
 ayah timing gives that ayah. Most of the rest are mp3quran's mistakes, not ours: their timings are off
 by an ayah or more in some surahs (Mohammad Saayed (Warsh), surah 2: 284 ayahs, Ahmad Talib bin Humaid, surah 2: 283 ayahs, Ahmad Al Nufais, surah 2: 283 ayahs, Abdulrahman Alsuwayid, surah 2: 280 ayahs, Ahmad Talib bin Humaid, surah 26: 227 ayahs, Mohammad Saayed (Warsh), surah 26: 225 ayahs). We checked such surahs by what the model hears at
-each place: at our ayah starts it hears the ayah's first words, at theirs it does not. The 29,997
-ayahs (of 691,741) are listed in `differs-from-mp3quran.csv`.
+each place: at our ayah starts it hears the ayah's first words, at theirs it does not. The 30,365
+ayahs (of 716,628) are listed in `differs-from-mp3quran.csv`.
 
 ## How it was made
 
@@ -215,7 +244,8 @@ ayahs (of 691,741) are listed in `differs-from-mp3quran.csv`.
 **Version 1.0** (21 Hafs reciters) was aligned in mp3quran's ayah windows, and so went wrong wherever
 those windows are off; version 2.0 finds the ayahs itself, adds confidence, Warsh and Qalun; version
 3.0 has every mp3quran recording with ayah timings in these riwayat, mujawwad ones too, ayah timings
-of its own, and words checked by ear.
+of its own, and words checked by ear; version 3.6 adds Shu'bah, al-Bazzi, al-Susi and al-Duri, and
+recordings mp3quran gives no ayah timings for.
 
 ## Credit and licence
 
@@ -231,8 +261,8 @@ unchanged. Nothing here comes from Quran.com. See `LICENSE.md`.
 
 ## بالعربية
 
-توقيتُ كلِّ كلمةٍ من كلمات القرآن، متى تبدأ ومتى تنتهي، في 111 تلاوةً من موقع mp3quran.net:
-103 برواية حفص (منها المجوَّد)، و5 برواية ورش، و3 برواية قالون. يُعلِّم بها التطبيقُ الكلمةَ في المصحف
+توقيتُ كلِّ كلمةٍ من كلمات القرآن، متى تبدأ ومتى تنتهي، في 139 تلاوةً من موقع mp3quran.net:
+103 برواية حفص (منها المجوَّد)، و13 برواية ورش، و12 برواية قالون، و2 برواية شعبة، و2 برواية البزي، و1 برواية السوسي، و6 برواية الدوري عن أبي عمرو. يُعلِّم بها التطبيقُ الكلمةَ في المصحف
 حين يقرؤها القارئ، أو يقطع بها التلاوة كلمةً كلمة.
 
 التوقيت من عملنا، صنعناه بأداة quran-word-align، وهو مباحٌ برخصة **CC-BY 4.0**: انقله وانشره وعدّله
