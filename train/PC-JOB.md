@@ -19,6 +19,8 @@ not list.
    `audio.py` that mixes in the recorded noise. The `init_from` lines job 2 added to `train.py` are not
    used: `ear.yaml` has none, so the model starts from random weights. Check this in the first lines of the
    training log: it must not say "fine-tuning from".
+   Add to `audio.py`, while training only: pad each clip with 0 to 1.5 s of quiet or room noise at random,
+   before and after (`DECISIONS.md` section 5: a model trained on tight clips hears sounds in silence).
 3. **Cut the clips** (`/opt/asr` environment):
    `python prepare_clips.py manifest.csv /data/ear-audio /data/ear --workers 12`
    The output is about 1,900 h of training and 280 h of test and measured clips, as 16 kHz FLAC, about 120 GB.
@@ -35,5 +37,5 @@ not list.
 ## Do not
 
 - Start from `model.pt` or any other trained weights.
-- Use Iqra'Eval, Quran Lab, QUA or everyayah data, or Basel's recordings, for training.
+- Use Iqra'Eval, Quran Lab or QUA data, or Basel's recordings, for training.
 - Publish the model. Basel decides its name and when to publish.

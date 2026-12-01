@@ -21,10 +21,13 @@ quran-asr-tiny's training data (part of it, Iqra_train, is CC BY-NC).
 | mp3quran.net recitations, cut per ayah from our dataset's timings | ~2,000 of 3,806 | The site says its rights are open to everyone, even for commercial use. We also asked them in writing (2026-11-30). | Training |
 | MUSAN, DEMAND, RIRS_NOISES (noise and room echo) | – | CC BY 4.0, CC BY 4.0, Apache 2.0 | Mixed in while training |
 | tarteel-ai/tlog (ordinary people on phones) | ~100 | CC BY 4.0 | **Later, with Basel's go** (a large download; its labels need checking) |
+| everyayah.com recitations (one file per ayah, many reciters) | – | Basel allowed it on 2026-12-01; we credit everyayah.com as a source | **Allowed.** Most of its reciters are in mp3quran already, so it adds little for now; its reciters and their riwayat would add more |
 
 **Never used:** Iqra'Eval (non-commercial), anything from Quran Lab (NPL forbids training on it, and even
-measuring on it), QUA data, everyayah.com (its terms for training are unclear), and the Iqra'Eval clips
-we measured with.
+measuring on it), QUA data, and the Iqra'Eval clips we measured with.
+
+**Every source is credited.** Each one we train on is named, with its licence, in the model's card when it
+ships, so anyone can check where the model's hearing came from.
 
 - **Labels:** the King Fahd Complex text of each riwayah, the words in the order the reciter says them
   (a repeated word is in the label again), taken from our timings. Never typed by hand.
@@ -77,7 +80,27 @@ It replaces quran-asr-tiny only if all of these hold:
    is lower than its error there. It reads them nearly as well as Hafs (table above), since the riwayat
    share most letters; the gain we expect is in the words where they differ.
 
-## 5. Where it runs
+## 5. Lessons from Tilawa v2 (yazinsai/tilawa, 2026-12-01)
+
+Tilawa trained a small on-device Quran model the same month and wrote up what helped
+([tilawa.dev/blog/tilawa-v2](https://tilawa.dev/blog/tilawa-v2)). Worth taking into job 4:
+
+- **Silence around the clip.** People press record and wait. Clips cut tight (ours have 0.1 s either side)
+  teach a model to hear a sound in the silence; padding with random silence cut their phone error from 7.4%
+  to 4.2%. Job 4 pads each training clip with 0 to 1.5 s of quiet or room noise, at random.
+- **Phone audio on purpose:** mic colouring, automatic gain, Opus/AAC/AMR codecs, clipping, echo, noise down
+  to 0 dB, tempo 0.85 to 1.25. Their biggest single gain (28% fewer errors on long phone sessions). Job 2's
+  noise mixing covers only part of this.
+- **Not from nothing, when it can be clean:** starting from a model pretrained on ordinary Arabic speech beat
+  starting from random weights (3.82% against 4.52%). We start from random weights so nothing depends on
+  another model's data; an Arabic start whose data is licensed openly is the next step if ours falls short.
+- **A teacher:** a large model (600M) trained first, then the small ones learned its full output. A bigger
+  job; only if the small model alone does not reach section 4.
+
+Not for us: their model reads Hafs only and in sounds (38 tokens), not letters; ours must keep the letters
+interface quran-word-align and Midad use.
+
+## 6. Where it runs
 
 - **Mac:** builds the list of clips (`manifest.py`), and runs a ten-minute check that the whole path works.
 - **Basel's PC (RTX 4070 Ti Super):** copies the audio from the Mac, cuts the clips, trains for about two
