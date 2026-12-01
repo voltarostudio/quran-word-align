@@ -87,10 +87,14 @@ Tilawa trained a small on-device Quran model the same month and wrote up what he
 
 - **Silence around the clip.** People press record and wait. Clips cut tight (ours have 0.1 s either side)
   teach a model to hear a sound in the silence; padding with random silence cut their phone error from 7.4%
-  to 4.2%. Job 4 pads each training clip with 0 to 1.5 s of quiet or room noise, at random.
+  to 4.2%. Job 4 pads 40% of training clips with 0 to 1.5 s of quiet each side (`ear_audio.py`); the noise and
+  room are added after, so the pause carries them too.
 - **Phone audio on purpose:** mic colouring, automatic gain, Opus/AAC/AMR codecs, clipping, echo, noise down
   to 0 dB, tempo 0.85 to 1.25. Their biggest single gain (28% fewer errors on long phone sessions). Job 2's
-  noise mixing covers only part of this.
+  code has the noise, echo, band limit, clipping and tempo; `ear_audio.py` adds microphone colour, automatic
+  gain and Opus, AAC, MP3, AMR and 8 kHz phone-line codecs. Measured on 34 test clips with quran-asr-tiny
+  (2026-12-01): letter error 1.89% clean; 2.18% padded, 1.89% coloured, 2.70% with automatic gain, 2.12%
+  through a codec; 4.48% with job 2's steps alone, 8.20% with all of `ear.yaml`. Harder, still readable.
 - **Not from nothing, when it can be clean:** starting from a model pretrained on ordinary Arabic speech beat
   starting from random weights (3.82% against 4.52%). We start from random weights so nothing depends on
   another model's data; an Arabic start whose data is licensed openly is the next step if ours falls short.

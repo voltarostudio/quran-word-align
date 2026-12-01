@@ -40,6 +40,13 @@ augment:
   reverb_rt60: [0.15, 0.8]
   lowpass_prob: 0.4
   lowpass_hz: [3400, 7500]
+  # A phone's sound (ear_audio.py, DECISIONS.md section 5); after job 2's steps above
+  pad_prob: 0.4              # quiet before and after the clip, 0 to pad_seconds each side
+  pad_seconds: 1.5
+  eq_prob: 0.4               # microphone colour
+  agc_prob: 0.3              # automatic gain: the noise swells in the pauses
+  codec_prob: 0.4            # Opus, AAC, MP3, AMR, 8 kHz phone line, at low bit rates
+  codecs: [opus, aac, mp3, amr, g711]
 
 spec_augment:
   freq_masks: 2

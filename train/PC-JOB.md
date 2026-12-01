@@ -7,7 +7,7 @@ not list.
 ## What is on the Mac, shared at `\\192.168.1.11\Public` (Basel's Public folder)
 
 - `ear-job.zip`: this folder (`train/` of quran-word-align): `manifest.csv` (855,433 ayahs; the `split`
-  column says train, test, measured or unused), `prepare_clips.py`, `check_clips.py`, `ear.yaml`, `upstream/`
+  column says train, test, measured or unused), `prepare_clips.py`, `check_clips.py`, `ear.yaml`, `ear_audio.py`, `add_phone_audio.py`, `upstream/`
   (Abdou's MIT training code, untouched).
 - `ear-audio/`: the recordings, `mp3quran-<read id>/<surah>.mp3`, 15,687 files, 223 GB.
 
@@ -19,8 +19,11 @@ not list.
    `audio.py` that mixes in the recorded noise. The `init_from` lines job 2 added to `train.py` are not
    used: `ear.yaml` has none, so the model starts from random weights. Check this in the first lines of the
    training log: it must not say "fine-tuning from".
-   Add to `audio.py`, while training only: pad each clip with 0 to 1.5 s of quiet or room noise at random,
-   before and after (`DECISIONS.md` section 5: a model trained on tight clips hears sounds in silence).
+   Then add the phone's sound (`DECISIONS.md` section 5): `python add_phone_audio.py <code tree>`. It copies
+   `ear_audio.py` into `quran_asr/` and makes `data.py` use it: silence around each clip, microphone colour,
+   automatic gain and low-bit-rate codecs, while training only. The codecs run through ffmpeg: check
+   `ffmpeg -hide_banner -encoders | grep -E "libopus|libopencore_amrnb|libmp3lame"` lists all three (Ubuntu's
+   ffmpeg does); a missing one is skipped, not an error. On the Mac it adds about 30 ms a clip.
 3. **Cut the clips** (`/opt/asr` environment):
    `python prepare_clips.py manifest.csv /data/ear-audio /data/ear --workers 12`
    The output is about 1,900 h of training and 280 h of test and measured clips, as 16 kHz FLAC, about 120 GB.
