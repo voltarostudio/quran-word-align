@@ -4,7 +4,7 @@ For a Claude session on the PC (RTX 4070 Ti Super, Windows with WSL). Read `DECI
 the model learns from, what is kept apart, and when it is good enough. Do not add any data source it does
 not list.
 
-## What is on the Mac, shared at `\\<the Mac's address>\Public` (Basel's Public folder; Basel gives the address, it changes)
+## What is on the Mac, shared at `\\MacBook-Pro-Basel-3.local\baseljabare\Public` (Basel's Public folder; use the name: Windows keeps the saved login under it, and the number changes)
 
 - `ear-job.zip`: this folder (`train/` of quran-word-align): `manifest.csv` (855,433 ayahs; the `split`
   column says train, test, measured or unused), `prepare_clips.py`, `check_clips.py`, `ear.yaml`, `ear_audio.py`, `add_phone_audio.py`, `upstream/`
