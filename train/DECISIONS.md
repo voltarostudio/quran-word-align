@@ -18,7 +18,7 @@ quran-asr-tiny's training data (part of it, Iqra_train, is CC BY-NC).
 
 | Source | Hours | Licence | Use |
 |---|---|---|---|
-| mp3quran.net recitations, cut per ayah from our dataset's timings | ~2,000 of 3,806 | The site says its rights are open to everyone, even for commercial use. We also asked them in writing (2026-11-30). | Training |
+| mp3quran.net recitations, cut per ayah from our dataset's timings | ~2,000 of 3,806 | The site says its rights are open to everyone, even for commercial use. We asked them in writing (2026-11-30), and they allowed training our model on the site's recordings in writing (2026-12-02). | Training |
 | MUSAN, DEMAND, RIRS_NOISES (noise and room echo) | – | CC BY 4.0, CC BY 4.0, Apache 2.0 | Mixed in while training |
 | tarteel-ai/tlog (ordinary people on phones) | ~100 | CC BY 4.0 | **Later, with Basel's go** (a large download; its labels need checking) |
 | everyayah.com recitations (one file per ayah, many reciters) | – | Basel allowed it on 2026-12-01; we credit everyayah.com as a source | **Allowed.** Most of its reciters are in mp3quran already, so it adds little for now; its reciters and their riwayat would add more |
