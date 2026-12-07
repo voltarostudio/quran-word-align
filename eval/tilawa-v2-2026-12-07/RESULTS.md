@@ -1,0 +1,66 @@
+# Tilawa v2 vs Midad's follower, on the same clips (2026-12-07)
+
+Asked by Basel: is Midad's «تابع تلاوتي» as good as Tilawa v2 (tilawa.dev, `@tilawa/core` 2.1, models-v2)?
+
+## What was compared
+
+- **Midad:** quran-asr-tiny, transcribing the last 6 s every 0.6 s from 1.5 s on, as `RecitationFollower`
+  does, fed to Midad's own `RecitationTracker.swift` (copied unchanged, built with `midad/main.swift`).
+  Not included: the aligner's `SkippedWords` pass and `QuranLocator`.
+- **Tilawa v2 Lite** (25 MB, what it gives phones) and **Full** (68 MB), via `@tilawa/core` on Node. Each
+  utterance is a declared one-ayah passage (`startMemorization`), followed by a second of quiet. A word counts
+  as flagged when its mistake ends `confirmed`.
+- **Clips:** Iqra'Eval, measuring only (CC BY-NC; never trained on). They hold 2,873 utterances placed in the
+  Quran with a match of 0.9 or more:
+  - QuranMB.v2: 1,592 utterances, deliberate mistakes.
+  - Extra IS26: 1,281 utterances, real mistakes.
+
+  The readers are ordinary learners, not professional reciters.
+- **Ground truth:** the experts' phonemes (reference against annotation), mapped to words on hard
+  consonants. A word is a **letter** mistake when a consonant changed in it; otherwise it is **haraka-only**.
+  A final vowel dropped on the last word is a stop, not a mistake.
+- **Planted memorization slips:** one middle word cut out of each utterance whose letters the experts found
+  right (931 clips). The cut runs from the word's first heard frame to the next word's first frame
+  (quran-word-align's aligner).
+
+Scripts: `prep.py`, `planted.py`, `run-tilawa.mjs`, `midad/main.swift`, `score.py`. The audio is not kept here.
+
+## 1. A word left out (memorization), 931 planted clips
+
+| engine | omitted word flagged | other words flagged per clip |
+|---|---|---|
+| Midad | 69% (644) | 1.03 |
+| Tilawa v2 Lite | 73% (675) | 0.06 |
+| Tilawa v2 Full | 73% (684) | 0.06 |
+
+Counting Tilawa's suspicions too: 78–80%, with 0.18–0.26 other flags.
+
+## 2. The experts' mistakes (mostly pronunciation: one letter or haraka)
+
+| set | engine | letter mistakes flagged | haraka-only flagged | false flags per utterance | clean utterances flagged |
+|---|---|---|---|---|---|
+| QuranMB.v2 | Midad | 36% | 26% | 0.51 | 60% (66/110) |
+| QuranMB.v2 | Tilawa Lite | 2% | 1% | 0.03 | 1% (1/110) |
+| QuranMB.v2 | Tilawa Full | 3% | 1% | 0.04 | 1% (1/110) |
+| Extra IS26 | Midad | 37% | 21% | 0.69 | 61% (217/357) |
+| Extra IS26 | Tilawa Lite | 1% | 3% | 0.03 | 2% (6/357) |
+| Extra IS26 | Tilawa Full | 1% | 4% | 0.04 | 3% (11/357) |
+
+- **Tilawa is built not to flag these.** It reports pronunciation classes as `unsupported` and only judges
+  memorization: a wrong, missed or added word, or a skipped passage.
+- **Midad flags more of them, but not usefully.** It marks any word not heard letter for letter, so it also
+  marks 60% of clean utterances.
+
+## Reading
+
+- **For following memorization, Tilawa v2 is better.** It catches slightly more left-out words (73% vs 69%)
+  with about 17 times fewer false flags (0.06 vs 1.03 per clip).
+- **Lite and Full are equal here,** so Lite is the one for phones.
+- **Not measured:**
+  - noise;
+  - long continuous sessions;
+  - self-corrections (none in these clips; Tilawa's `resolved` events here are withdrawn suspicions);
+  - added words (Iqra'Eval has almost none);
+  - Midad's `SkippedWords` pass.
+- **Possible overlap:** Tilawa trained on `sobolev210/quran-recitation-errors` and on learner recordings
+  whose speakers we cannot check against Iqra'Eval's.
