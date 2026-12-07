@@ -64,3 +64,19 @@ Counting Tilawa's suspicions too: 78–80%, with 0.18–0.26 other flags.
   - Midad's `SkippedWords` pass.
 - **Possible overlap:** Tilawa trained on `sobolev210/quran-recitation-errors` and on learner recordings
   whose speakers we cannot check against Iqra'Eval's.
+
+## 3. Midad's follower with job 4's ear in place of quran-asr-tiny (`job4.py`)
+
+| | omitted word flagged (931 planted) | other flags per planted clip | clean utterances flagged (467) | flags per clean utterance |
+|---|---|---|---|---|
+| Midad + quran-asr-tiny | 69% | 1.03 | 61% | 1.12 |
+| Midad + job 4 | **41%** | 1.08 | 61% | 1.75 |
+| Tilawa v2 Lite | 73% | 0.06 | 1% | 0.01 |
+
+- **Job 4 fills in words that are not there.** It heard every ayah hundreds of times in training, so where a
+  word was cut out it often writes it anyway, and the tracker takes it as said. This is the memorization
+  risk, now measured.
+- **It also flags more on ordinary readers** (1.75 against 1.12 per clean utterance), as job 4's own
+  Iqra'Eval check showed.
+- Tilawa trained against the first with **scrambled words**: 20% of training clips had their words in
+  random order. Job 5 needs the same, and must pass this planted-omission test before it ships.

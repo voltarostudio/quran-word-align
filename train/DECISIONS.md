@@ -112,3 +112,13 @@ interface quran-word-align and Midad use.
 - **Basel's PC (RTX 4070 Ti Super):** copies the audio from the Mac, cuts the clips, trains for about two
   days, measures and exports. It is job 4 in `gpu-pc-jobs.md`.
 - **Name and publishing:** decided by Basel before release.
+
+## 6. Job 5 must not fill in words (2026-12-07)
+
+Measured in `eval/tilawa-v2-2026-12-07/` (section 3). In Midad's follower, job 4 caught 41% of words cut
+out of Iqra'Eval utterances, against 69% for quran-asr-tiny and 73% for Tilawa v2. It writes the words it
+learned even where they were not said. So job 5:
+- **Scrambles words** in about 20% of training clips (the words' audio in random order, labels to match),
+  as Tilawa did, so the model cannot lean on what comes next.
+- **Passes the planted-omission test** before it ships: no lower than quran-asr-tiny (69%), with no more
+  false flags on clean utterances.
