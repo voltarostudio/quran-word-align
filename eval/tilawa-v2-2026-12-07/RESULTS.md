@@ -80,3 +80,18 @@ Counting Tilawa's suspicions too: 78–80%, with 0.18–0.26 other flags.
   Iqra'Eval check showed.
 - Tilawa trained against the first with **scrambled words**: 20% of training clips had their words in
   random order. Job 5 needs the same, and must pass this planted-omission test before it ships.
+
+## 4. Job 5's ear (2026-12-11, `job5.py`)
+
+Trained with scrambled words (35% of timed clips) and deleted words (10%). Same clips, same follower.
+
+| | omitted word flagged (931 planted) | other flags per planted clip | clean utterances flagged (467) | flags per clean utterance |
+|---|---|---|---|---|
+| Midad + quran-asr-tiny | 69% (644) | 1.03 | 61% | 1.12 |
+| Midad + job 4 | 41% (386) | 1.08 | 61% | 1.75 |
+| **Midad + job 5** | **81% (754)** | **0.86** | **51%** | **0.86** |
+| Tilawa v2 Lite | 73% (675) | 0.06 | 1% | 0.01 |
+
+- **Job 5 passes:** it catches more left-out words than tiny and Tilawa, and flags clean readers less than tiny.
+- **Tilawa still flags far less** on clean readers (0.01 against 0.86). That gap is in Midad's tracker, which
+  marks any word not heard letter for letter, more than in the ear.

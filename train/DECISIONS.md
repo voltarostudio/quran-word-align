@@ -127,3 +127,9 @@ learned even where they were not said. So job 5:
 
 The long run started on 2026-12-08 at 22:41 on the PC: from zero, reciters 75% and tlog 25%, without
 Common Voice, with scrambling (35% of timed clips) and deletion on from step 3,000.
+
+**Result (2026-12-11): passed.** Job 5 ran 198,695 steps (finished 2026-12-10 22:04). In Midad's follower it
+caught 81% of the planted omissions (tiny 69%, Tilawa v2 73%, job 4 41%), with 0.86 false flags per clean
+utterance (tiny 1.12) and 51% of clean utterances flagged (tiny 61%). On the PC's measures it beats tiny on
+held-out reciters (1.37% against 2.34% letter error, every riwayah), in all 13 noise conditions, and on
+Iqra'Eval false notes (1.69 against 1.91). Not published: Basel names it and decides when.
