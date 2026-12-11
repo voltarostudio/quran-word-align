@@ -1,0 +1,140 @@
+read_id,reciter,riwayah,name_en,rewaya,compare_with_mp3quran
+1,ibrahim-akhdar,hafs,Ibrahim Al-Akdar,حفص عن عاصم,1
+3,ibrahim-asiri,hafs,Ibrahim Al-Asiri,حفص عن عاصم,1
+4,shatri,hafs,Abu Bakr Al-Shatri,حفص عن عاصم,1
+5,ajmi,hafs,Ahmad Al-Ajmi,حفص عن عاصم,1
+6,ahmad-hawashi,hafs,Ahmad Al-Hawashi,حفص عن عاصم,1
+8,ahmad-saber,hafs,Ahmad Saber,حفص عن عاصم,1
+9,ahmad-naina,hafs,Ahmad Nauina,حفص عن عاصم,1
+10,akram-alaqmi,hafs,Akram Alalaqmi,حفص عن عاصم,1
+12,abkar,hafs,Idris Abkar,حفص عن عاصم,1
+13,zain-ahmad,hafs,Alzain Mohammad Ahmad,حفص عن عاصم,1
+14,yassin-jazairi,warsh,Yassin Al-Jazairi,ورش عن نافع,1
+16,kouchi,warsh,Laayoun El Kouchi,ورش عن نافع,1
+17,tawfeeq-sayegh,hafs,Tawfeeq As-Sayegh,حفص عن عاصم,1
+20,jaleel,hafs,Khalid Al-Jaleel,حفص عن عاصم,1
+21,khalid-qahtani,hafs,Khaled Al-Qahtani,حفص عن عاصم,1
+22,khalid-abdulkafi,hafs,Khalid Abdulkafi,حفص عن عاصم,1
+24,khalifa-tunaiji,hafs,Khalifa Altunaiji,حفص عن عاصم,1
+25,dawood-hamza,hafs,Dawood Hamza,حفص عن عاصم,1
+27,rachid-belalia-warsh,warsh,Rachid Belalya (Warsh),ورش عن نافع,0
+30,ghamdi,hafs,Saad Al-Ghamdi,حفص عن عاصم,1
+31,shuraim,hafs,Saud Al-Shuraim,حفص عن عاصم,1
+32,sahl-yassin,hafs,Sahl Yassin,حفص عن عاصم,1
+33,zaki-daghistani,hafs,Zaki Daghistani,حفص عن عاصم,1
+38,shirzad-taher,hafs,Shirazad Taher,حفص عن عاصم,1
+39,saber-abdulhakam,hafs,Saber Abdulhakm,حفص عن عاصم,1
+40,saleh-sahood,hafs,Saleh Alsahood,حفص عن عاصم,1
+42,saleh-habdan,hafs,Saleh Al-Habdan,حفص عن عاصم,1
+43,salah-budair,hafs,Salah Albudair,حفص عن عاصم,1
+44,salah-hashim,hafs,Salah Alhashim,حفص عن عاصم,1
+46,bukhatir,hafs,Salah Bukhatir,حفص عن عاصم,1
+48,adel-rayyan,hafs,Adel Ryyan,حفص عن عاصم,1
+49,abdulbari-thubaiti,hafs,Abdelbari Al-Toubayti,حفص عن عاصم,1
+50,abdulbari-muhammad,hafs,Abdulbari Mohammad,حفص عن عاصم,1
+51,abdulbasit-abdulsamad-mujawwad,hafs,Abdulbasit Abdulsamad (Mujawwad),المصحف المجود,1
+52,abdulbasit-abdulsamad-warsh,warsh,Abdulbasit Abdulsamad (Warsh),ورش عن نافع,0
+53,abdulbasit,hafs,Abdul Basit Abdul Samad,حفص عن عاصم,1
+54,sudais,hafs,Abdul Rahman Al-Sudais,حفص عن عاصم,1
+55,abdulaziz-ahmad,hafs,Abdul Aziz Al-Ahmad,حفص عن عاصم,1
+56,abdulaziz-zahrani,hafs,Abdulaziz Az-Zahrani,حفص عن عاصم,1
+58,abdullah-buaijan,hafs,Abdullah Albuajan,حفص عن عاصم,1
+59,abdullah-matrood,hafs,Abdullah Al-Mattrod,حفص عن عاصم,1
+60,basfar,hafs,Abdullah Basfar,حفص عن عاصم,1
+61,abdullah-khayyat,hafs,Abdullah Khayyat,حفص عن عاصم,1
+62,juhani,hafs,Abdullah Awad Al-Juhani,حفص عن عاصم,1
+65,abdulrasheed-sufi-susi,susi,Abdulrasheed Soufi (Susi),السوسي عن أبي عمرو,1
+66,abdulmohsen-harthi,hafs,Abdulmohsin Al-Harthy,حفص عن عاصم,1
+67,abdulmohsen-qasim,hafs,Abdulmohsen Al-Qasim,حفص عن عاصم,1
+69,abdulmohsen-obaikan,hafs,Abdulmohsin Al-Obaikan,حفص عن عاصم,1
+70,abdulhadi-kanakeri,hafs,Abdulhadi Kanakeri,حفص عن عاصم,1
+71,abdulwadood-haneef,hafs,Abdulwadood Haneef,حفص عن عاصم,1
+72,abdulwali-arkani,hafs,Abdulwali Al-Arkani,حفص عن عاصم,1
+74,ali-hudhaifi,hafs,Ali Alhuthaifi,حفص عن عاصم,1
+75,hudhaifi-qalun,qalun,Ali Al-Hudhaifi (Qalun),قالون عن نافع,1
+76,ali-jaber,hafs,Ali Jaber,حفص عن عاصم,1
+77,ali-souissi,hafs,Ali Hajjaj Alsouasi,حفص عن عاصم,1
+78,imad-hafez,hafs,Emad Hafez,حفص عن عاصم,1
+80,kazabri,warsh,Omar Al-Kazabri,ورش عن نافع,1
+81,fares-abbad,hafs,Fares Abbad,حفص عن عاصم,1
+86,qatami,hafs,Nasser Al-Qatami,حفص عن عاصم,1
+87,nabil-rifai,hafs,Nabil Al Rifay,حفص عن عاصم,1
+88,neama-hassan,hafs,Neamah Al-Hassan,حفص عن عاصم,1
+89,hani-rifai,hafs,Hani Arrifai,حفص عن عاصم,1
+91,waleed-naehi-qalun,qalun,Waleed Alnaehi (Qalun),قالون عن نافع من طريق أبي نشيط,0
+92,yasser-dosari,hafs,Yasser Al-Dosari,حفص عن عاصم,1
+104,muhammad-iraoui-warsh,warsh,Mohammad Al-Airawy (Warsh),ورش عن نافع من طريق الأزرق,0
+106,tablawi,hafs,Muhammad Al-Tablawi,حفص عن عاصم,1
+109,ayyub,hafs,Muhammad Ayyub,حفص عن عاصم,1
+110,muhammad-shah,hafs,Mohammad Saleh Alim Shah,حفص عن عاصم,1
+112,minshawi,hafs,Muhammad Siddiq Al-Minshawi,حفص عن عاصم,1
+115,muhammad-abdulkareem,hafs,Mohammad Abdullkarem,حفص عن عاصم,1
+118,husary,hafs,Mahmoud Khalil Al-Husary,حفص عن عاصم,1
+119,mahmoud-husary-mujawwad,hafs,Mahmoud Khalil Al-Hussary (Mujawwad),المصحف المجود,1
+120,husary-warsh,warsh,Mahmoud Khalil Al-Husary (Warsh),ورش عن نافع,1
+122,mahmoud-banna-mujawwad,hafs,Mahmoud Ali  Albanna (Mujawwad),المصحف المجود,1
+123,alafasy,hafs,Mishary Alafasy,حفص عن عاصم,1
+129,muftah-saltani-duri,duri,Muftah Alsaltany (Duri),الدوري عن أبي عمرو,0
+133,maher-muaiqly-mujawwad,hafs,Maher Al Meaqli (Mujawwad),المصحف المجود,1
+134,muhammad-saayed-warsh,warsh,Mohammad Saayed (Warsh),ورش عن نافع,1
+135,abdulrahman-suwayid,hafs,Abdulrahman Alsuwayid,حفص عن عاصم,1
+137,ahmad-humaid,hafs,Ahmad Talib bin Humaid,حفص عن عاصم,1
+138,noreen-siddiq-duri,duri,Noreen Mohammad Siddiq (Duri),الدوري عن أبي عمرو,0
+139,majed-zamil,hafs,Majed Al-Zamil,حفص عن عاصم,1
+159,khalid-mohanna,hafs,Khalid Almohana,حفص عن عاصم,1
+178,ibrahim-dosari-warsh,warsh,Ibrahim Aldosari (Warsh),ورش عن نافع,0
+181,jamaan-osaimi,hafs,Jamaan Alosaimi,حفص عن عاصم,1
+193,yousef-ahmad,hafs,Yousef Bin Noah Ahmad,حفص عن عاصم,1
+198,muhammad-shareef,hafs,Mohammad Rashad Alshareef,حفص عن عاصم,1
+199,ahmad-tarabulsi-qalun,qalun,Ahmed Al-trabulsi (Qalun),قالون عن نافع,0
+201,ahmad-tarabulsi,hafs,Ahmed Al-trabulsi,حفص عن عاصم,1
+203,ahmad-amer,hafs,Ahmed Amer,حفص عن عاصم,1
+208,dokali-alim,qalun,Al-Dokali Muhammad Al-Alim (Qalun),قالون عن نافع,1
+211,fateh-zubair-duri,duri,Alfateh Alzubair (Duri),الدوري عن أبي عمرو,0
+212,tareq-daawob-qalun,qalun,Tareq Abdulgani daawob (Qalun),قالون عن نافع,0
+217,baleela,hafs,Bandar Baleela,حفص عن عاصم,1
+219,wadee-yamani,hafs,Wadeea Al-Yamani,حفص عن عاصم,1
+221,raad-kurdi,hafs,Raad Al Kurdi,حفص عن عاصم,1
+225,abdulrahman-oosi,hafs,Abdulrahman Aloosi,حفص عن عاصم,1
+229,muhammad-khalil,hafs,Mohammad Khalil Al-Qari,حفص عن عاصم,1
+232,ibrahim-dosari,hafs,Ibrahim Aldosari,حفص عن عاصم,1
+236,abdulrahman-majed,hafs,Abdulrahman Al-Majed,حفص عن عاصم,1
+243,abdullah-mousa,hafs,Abdullah Al-Mousa,حفص عن عاصم,1
+244,abdullah-khalaf,hafs,Abdullah Al-Khalaf,حفص عن عاصم,1
+245,mansour-salimi,hafs,Mansour Al-Salemi,حفص عن عاصم,1
+250,muhammad-bukhait,hafs,Mohammad Albukheet,حفص عن عاصم,1
+256,ahmad-shaheen,hafs,Ahmad Shaheen,حفص عن عاصم,1
+258,abdulrasheed-sufi,hafs,Abdulrasheed Soufi,حفص عن عاصم,1
+259,ahmad-nufais,hafs,Ahmad Al Nufais,حفص عن عاصم,1
+265,ahmad-deeban,hafs,Ahmad Deban,حفص عن عاصم,1
+268,peshawa-kurdi,hafs,Peshawa Qadr Al-Kurdi,حفص عن عاصم,1
+269,mahmoud-husary-duri,duri,Mahmoud Khalil Al-Hussary (Duri),الدوري عن أبي عمرو,1
+270,husary-qalun,qalun,Mahmoud Khalil Al-Husary (Qalun),قالون عن نافع,1
+273,haitham-dukhain,hafs,Haitham Aldukhain,حفص عن عاصم,1
+274,muhammad-abusnaina-qalun,qalun,Muhammad Abu Sneina (Qalun),قالون عن نافع,0
+275,muhammad-qeniwa-qalun,qalun,Mohammed Al-Amin Qeniwa (Qalun),قالون عن نافع,0
+276,ahmad-deeban-shubah,shubah,Ahmad Deban (Shubah),شعبة  عن عاصم,0
+279,ahmad-deeban-bazzi,bazzi,Ahmad Deban (Bazzi),البزي عن ابن كثير,0
+280,ahmad-deeban-qalun,qalun,Ahmad Deban (Qalun),قالون عن نافع,0
+282,abdulaziz-turki,hafs,Abdulaziz Alturki,حفص عن عاصم,1
+285,ahmad-deeban-duri,duri,Ahmad Deban (Duri),الدوري عن أبي عمرو,0
+287,marwan-akri-qalun,qalun,Marwan Alakri (Qalun),قالون عن نافع,0
+288,mustafa-ismail-mujawwad,hafs,Mustafa Ismail (Mujawwad),المصحف المجود,1
+289,ahmad-masarawi,hafs,Ahmad Issa Al Maasaraawi,حفص عن عاصم,1
+291,ibrahim-kshidan-qalun,qalun,Ibrahim Kshidan (Qalun),قالون عن نافع,0
+294,sayed-hashemi,hafs,Sayed Ahmad Hashemi,حفص عن عاصم,1
+295,khalid-mohammadi,hafs,Khalid Mohammadi,حفص عن عاصم,1
+296,okasha-kameny-bazzi,bazzi,Okasha Kameny (Bazzi),البزي عن ابن كثير,1
+299,hassan-saleh,hafs,Hasan Saleh,حفص عن عاصم,1
+300,saleh-shamrani,hafs,Saleh Alshamrani,حفص عن عاصم,1
+301,ahmad-deeban-warsh,warsh,Ahmad Deban (Warsh),ورش عن نافع من طريق الأزرق,0
+303,issa-sanankoua,hafs,Issa Omar Sanankoua,حفص عن عاصم,1
+305,ali-hudhaifi-shubah,shubah,Ali Alhuthaifi (Shubah),شعبة  عن عاصم,1
+314,anas-emadi,hafs,Anas Alemadi,حفص عن عاصم,1
+317,hicham-lharraz-warsh,warsh,Hicham Lharraz (Warsh),ورش عن نافع,0
+323,saber-abdulhakam-qalun,qalun,Saber Abdulhakm (Qalun),قالون عن نافع -بالقصر مع السكون-,0
+324,saber-abdulhakam-duri,duri,Saber Abdulhakm (Duri),الدوري عن أبي عمرو -التوسط-,0
+340,muhammad-burhaji,hafs,Muhammad Burhaji,حفص عن عاصم,1
+10905,hassan-daghriri,hafs,Hassan Aldaghriri,حفص عن عاصم,1
+10920,abdelmoujib-benkirane-warsh,warsh,Abdelmoujib Benkirane (Warsh),ورش عن نافع,0
+10926,m-gharbi-warsh,warsh,Mustapha Gharbi (Warsh),ورش عن نافع,0

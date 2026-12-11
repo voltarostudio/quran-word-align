@@ -3,6 +3,13 @@
 What changed in each version of the dataset. What the files hold, and the licence, are in the
 [dataset card](README.md).
 
+## v3.8 — Marwan al-Akri complete
+
+- Marwan al-Akri (Qalun): mp3quran put files 106, 107 and 108 in order, so all 114 surahs are timed now.
+- Tareq Daawob (Qalun), al-Tur: the reciter goes back over ayat 3 to 5. Two of those words were given to the wrong ayah; they are fixed.
+- Mustapha Gharbi (Warsh): `audio_folder` and the urls in `audio-sha256.csv` point to mp3quran's new address. The files are the same.
+- Reciter ids no longer follow mp3quran's lists, which changed: every reciter keeps the id it had.
+
 ## v3.7 — Surahs read by another reciter
 
 - mp3quran completes some recitations with a surah by another reciter, under the reciter's name. 12 such files were found by voice in 7 recitations, for example al-Minshawi in four surahs of Ahmad Talib bin Humaid's.

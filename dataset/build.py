@@ -76,9 +76,21 @@ RIWAYAH_NAMES_AR = {"hafs": "حفص", "warsh": "ورش", "qalun": "قالون", 
                     "susi": "السوسي", "duri": "الدوري عن أبي عمرو"}
 
 
+def pinned_names(path: Path = HERE / "reciter-names.csv") -> dict[int, dict[str, str]]:
+    """The names already published, by read id: a reciter keeps its slug, English name and rewaya from release
+    to release, whatever mp3quran later changes in its lists (on 2026-12-11 its mujawwad recitations had become
+    plain Hafs, and one reciter's folder had moved). New reads are named from mp3quran and added here.
+    compare_with_mp3quran is 0 for reads mp3quran had no ayah timings for: since December 2026 it gives ours there,
+    and ours compared with ours says nothing."""
+    if not path.exists():
+        return {}
+    with path.open(encoding="utf-8") as f:
+        return {int(r["read_id"]): r for r in csv.DictReader(f)}
+
+
 def all_reciters(aligned: Path) -> dict[int, tuple[str, str, str]]:
-    """RECITERS, and every other read aligned in ALIGNED, named from mp3quran's English list: the
-    slug from its audio folder, with -mujawwad, -warsh or -qalun where it is that."""
+    """RECITERS, and every other read aligned in ALIGNED, named as published before (reciter-names.csv), else from
+    mp3quran's English list: the slug from its audio folder, with -mujawwad, -warsh or -qalun where it is that."""
     request = urllib.request.Request(f"{API}/reciters?language=eng", headers={"User-Agent": "quran-word-align dataset build"})
     eng = {}
     for r in json.loads(urllib.request.urlopen(request, timeout=120).read())["reciters"]:
@@ -86,11 +98,15 @@ def all_reciters(aligned: Path) -> dict[int, tuple[str, str, str]]:
             eng[m["id"]] = (r["name"], m["name"], m["server"])
     reads = mp3quran_reads()
     out = dict(RECITERS)
-    slugs = {slug for _, slug, _ in RECITERS.values()}
+    pinned = pinned_names()
+    slugs = {slug for _, slug, _ in RECITERS.values()} | {p["reciter"] for p in pinned.values()}
     for path in sorted(aligned.iterdir(), key=lambda p: int(p.name) if p.name.isdigit() else 0):
         if not path.name.isdigit() or int(path.name) in out or not any(path.glob("*.json")):
             continue
         read_id = int(path.name)
+        if read_id in pinned:
+            out[read_id] = (pinned[read_id]["riwayah"], pinned[read_id]["reciter"], pinned[read_id]["name_en"])
+            continue
         rewaya = reads.get(read_id, {}).get("rewaya", "")
         riwayah = riwayah_of(rewaya)
         if not riwayah or read_id not in eng:
@@ -215,6 +231,7 @@ def build(aligned: Path, mp3quran: Path, audio: Path, out: Path, version: str, b
     (out / "timings").mkdir(parents=True)
     reciters, quality, differ, fingerprints, words_rows, ayah_rows = [], [], [], [], [], []
     everyone = all_reciters(aligned)
+    pinned = pinned_names()
     checked = corrections(HERE / "corrections")
     for read_id, (riwayah, slug, name_en) in everyone.items():
         words = mushaf_words(riwayah)
@@ -245,7 +262,8 @@ def build(aligned: Path, mp3quran: Path, audio: Path, out: Path, version: str, b
             timed_words += sum(len({w[0] for w in result.get(str(n), [])}) for n in ayahs)
             # Is each ayah where mp3quran's ayah timing puts it? Our start inside their span.
             rows = ({int(r["ayah"]): r for r in mp3quran_rows(mp3quran, read_id, surah) if int(r["ayah"]) >= 1}
-                    if read["timed"] else {})       # mp3quran gives no ayah timings for this one
+                    if read["timed"] and pinned.get(read_id, {}).get("compare_with_mp3quran", "1") == "1"
+                    else {})       # mp3quran gives no ayah timings for this one, or only ours (added in December 2026)
             for n in ayahs:
                 ws, r = result.get(str(n)), rows.get(n)
                 if not ws or not r:
@@ -267,7 +285,7 @@ def build(aligned: Path, mp3quran: Path, audio: Path, out: Path, version: str, b
                                  "url": f"{read['folder_url']}{path.stem}.mp3",
                                  "bytes": mp3.stat().st_size, "sha256": sha256(mp3)})
         reciters.append({"reciter": slug, "read_id": read_id, "riwayah": riwayah, "name_en": name_en, "name_ar": read["name"],
-                         "rewaya": read["rewaya"], "surahs": len(files), "audio_folder": read["folder_url"]})
+                         "rewaya": pinned.get(read_id, read)["rewaya"], "surahs": len(files), "audio_folder": read["folder_url"]})
         quality.append({"reciter": slug, "name_en": name_en, "riwayah": riwayah, "surahs": len(files),
                         "words_timed_pct": round(100 * timed_words / expected_words, 2), "words": n_words,
                         "median_confidence": round(statistics.median(confidence), 2),

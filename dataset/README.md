@@ -15,7 +15,7 @@ configs:
   data_files: words.csv
 ---
 
-# Quran word timings on mp3quran.net recordings (v3.7)
+# Quran word timings on mp3quran.net recordings (v3.8)
 
 When each word of the Quran starts and ends in 139 recitations from
 [mp3quran.net](https://www.mp3quran.net): 103 in the reading of Hafs (some of them mujawwad),
@@ -203,7 +203,7 @@ Reciter by reciter, on the whole dataset:
 | Ahmad Deban (Qalun) | Qalun | 114 | 100.0% | 0.83 | 82.1% | no ayah timings |
 | Abdulaziz Alturki | Hafs | 114 | 100.0% | 0.86 | 82.8% | 98.89% |
 | Ahmad Deban (Duri) | Al-Duri | 114 | 100.0% | 0.83 | 81.4% | no ayah timings |
-| Marwan Alakri (Qalun) | Qalun | 111 | 99.02% | 0.81 | 77.8% | no ayah timings |
+| Marwan Alakri (Qalun) | Qalun | 114 | 99.02% | 0.81 | 77.8% | no ayah timings |
 | Mustafa Ismail (Mujawwad) | Hafs | 114 | 100.0% | 0.76 | 66.0% | 96.3% |
 | Ahmad Issa Al Maasaraawi | Hafs | 114 | 100.0% | 0.83 | 81.2% | 99.21% |
 | Ibrahim Kshidan (Qalun) | Qalun | 114 | 100.0% | 0.85 | 83.3% | no ayah timings |
