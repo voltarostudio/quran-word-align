@@ -95,3 +95,24 @@ Trained with scrambled words (35% of timed clips) and deleted words (10%). Same 
 - **Job 5 passes:** it catches more left-out words than tiny and Tilawa, and flags clean readers less than tiny.
 - **Tilawa still flags far less** on clean readers (0.01 against 0.86). That gap is in Midad's tracker, which
   marks any word not heard letter for letter, more than in the ear.
+
+## 5. How close a word must be heard to count as said (2026-12-11, `threshold/`)
+
+Midad's tracker marks a word unless it was heard letter for letter at least once. Here a word counts as
+said when its letters (without alif and hamza) are this close to the text (1 = the same, 0.5 = half differ):
+
+| ear | threshold | omitted word flagged (931) | flags per clean utterance (467) | clean utterances flagged | experts' letter mistakes flagged |
+|---|---|---|---|---|---|
+| tiny | 1 (today) | 69% | 1.12 | 61% | 36% |
+| tiny | 0.6 | 66% | 0.21 | 16% | 7% |
+| quran-ear | 1 | 81% | 0.86 | 51% | 36% |
+| quran-ear | 0.75 | 80% | 0.36 | 26% | 14% |
+| **quran-ear** | **0.6** | **79%** | **0.12** | **10%** | 3% |
+| quran-ear | 0.5 | 78% | 0.06 | 5% | 2% |
+| Tilawa v2 Lite | – | 73% | 0.01 | 1% | 1–2% |
+
+- With quran-ear and 0.6, the follower catches more left-out words than Tilawa, with a tenth of today's false flags.
+- What it gives up: the experts' letter mistakes, which are mostly pronunciation (one letter said as another).
+  Tilawa does not flag those either; they are al-Mu'allim's.
+- Not measured: a word replaced by a similar word (يعلمون for تعلمون), which a looser threshold lets pass.
+- Folding sound-alike letters (ض د ظ ذ ز, ص س ث, ط ت, ق ك, ح ه ع, غ خ) before comparing changed little.
