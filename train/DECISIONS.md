@@ -133,3 +133,7 @@ caught 81% of the planted omissions (tiny 69%, Tilawa v2 73%, job 4 41%), with 0
 utterance (tiny 1.12) and 51% of clean utterances flagged (tiny 61%). On the PC's measures it beats tiny on
 held-out reciters (1.37% against 2.34% letter error, every riwayah), in all 13 noise conditions, and on
 Iqra'Eval false notes (1.69 against 1.91). Not published: Basel names it and decides when.
+
+**Name (Basel, 2026-12-11): quran-ear.** It joins quran-word-align (the tool) and quran-word-timings (the data).
+Not quran-asr-tiny-v2: it is our own model, trained from zero, not a new version of Abdou's. Next: try it in
+Midad on Basel's phone before publishing or making it the default.
