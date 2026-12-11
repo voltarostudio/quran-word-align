@@ -18,7 +18,7 @@ quran-asr-tiny's training data (part of it, Iqra_train, is CC BY-NC).
 
 | Source | Hours | Licence | Use |
 |---|---|---|---|
-| mp3quran.net recitations, cut per ayah from our dataset's timings | ~2,000 of 3,806 | The site says its rights are open to everyone, even for commercial use. We asked them in writing (2026-11-30), and they allowed training our model on the site's recordings in writing (2026-12-02). | Training |
+| mp3quran.net recitations, cut per ayah from our dataset's timings | ~2,000 of 3,806 | The site says its rights are open to everyone, even for commercial use. We asked them in writing (2026-11-30), and they allowed training our model on the site's recordings in writing (2026-12-02), and on 2026-12-11 for training "and anything useful, without limits, with no need to name the source" (we credit them anyway). | Training |
 | MUSAN, DEMAND, RIRS_NOISES (noise and room echo) | – | CC BY 4.0, CC BY 4.0, Apache 2.0 | Mixed in while training |
 | tarteel-ai/tlog (ordinary people on phones) | ~100 | CC BY 4.0 | **Allowed: Basel's go on 2026-12-07,** after job 4 showed false notes on ordinary readers. Its labels are checked before training |
 | Mozilla Common Voice, Arabic (ordinary people, not Quran) | – | CC0 | **Allowed to try** (Basel, 2026-12-07: any source whose licence allows it). Only as a small share, for ordinary voices and phones; kept only if it does not raise the letter error on recitation. **Dropped (2026-12-08):** in a 15,000-step A/B it raised the test letter error in 6 of 7 riwayat (4.64% against 4.21% overall) |
