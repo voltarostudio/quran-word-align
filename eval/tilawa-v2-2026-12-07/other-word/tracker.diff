@@ -1,0 +1,73 @@
+--- RecitationTracker.swift.orig	2026-12-13 18:05:10
++++ RecitationTracker.swift	2026-12-13 18:10:49
+@@ -87,6 +87,9 @@
+     private var confirmed = Set<Int>()
+     /// For words heard only roughly, what was heard.
+     private var near: [Int: String] = [:]
++    /// Words the shipped rule would count as said, and how often each was heard as another word.
++    private var closeEnough = Set<Int>()
++    private var otherHits: [Int: Int] = [:]
+     /// The first word heard: what comes before it was not recited at all, not misread.
+     private var firstHeard: Int?
+     private var settledThrough = -1
+@@ -96,6 +99,11 @@
+     /// How far behind and ahead of the position a transcript may match.
+     static let back = 8
+     static let ahead = 40
++    /// Every word skeleton in the Quran (3 letters or more), for the other-word rule (OTHER_VOCAB file of ayah texts).
++    nonisolated(unsafe) static var vocabulary: Set<String> = {
++        guard let p = ProcessInfo.processInfo.environment["OTHER_VOCAB"], let t = try? String(contentsOfFile: p, encoding: .utf8) else { return [] }
++        return Set(t.split(separator: "\n").flatMap { ASRText.words(String($0)).map(ASRText.skeleton) }.filter { $0.count >= 3 })
++    }()
+     nonisolated(unsafe) static var confirmAt: Double = Double(ProcessInfo.processInfo.environment["CONFIRM_AT"] ?? "1") ?? 1
+ 
+     public init(ayahs: [(id: Int, text: String)], position: Int = 0) {
+@@ -180,7 +188,15 @@
+                 let s = Self.similarity(heard[i - 1], expected[j - 1])
+                 // Confirmed only when heard exactly once: a word is heard several times over, so a
+                 // slip of the model passes, while a word said otherwise each time stays unconfirmed.
+-                if s >= RecitationTracker.confirmAt { confirmed.insert(index) } else if s >= 0.5, !confirmed.contains(index) { near[index] = heardLetters[i - 1] }
++                // Heard as another word of the Quran (not merely bent letters): never counts as said.
++                let other = s < 1 && expected[j - 1].count >= 3 && Self.vocabulary.contains(heard[i - 1])
++                    && !Self.softDifference(heard[i - 1], expected[j - 1])
++                // A word cut by the window's edge: its piece says nothing either way.
++                let cutPiece = (i == heard.count && expected[j - 1].hasPrefix(heard[i - 1])) || (i == 1 && expected[j - 1].hasSuffix(heard[i - 1]))
++                if other && cutPiece && ProcessInfo.processInfo.environment["OTHER_CUT"] == "1" { firstHeard = min(firstHeard ?? index, index); i -= 1; j -= 1; continue }
++                if s >= RecitationTracker.confirmAt { closeEnough.insert(index) }
++                if other, s >= RecitationTracker.confirmAt { otherHits[index, default: 0] += 1 }
++                if s >= RecitationTracker.confirmAt, !other { confirmed.insert(index) } else if s >= 0.5, !confirmed.contains(index) { near[index] = heardLetters[i - 1] }
+                 firstHeard = min(firstHeard ?? index, index)
+                 i -= 1; j -= 1
+             case 2: i -= 1
+@@ -203,6 +219,8 @@
+         return (start..<end).compactMap { k in
+             let word = words[k]
+             guard !confirmed.contains(k), !word.optional else { return nil }
++            let k2 = Int(ProcessInfo.processInfo.environment["OTHER_K"] ?? "1") ?? 1
++            if closeEnough.contains(k), otherHits[k, default: 0] < k2 { return nil }
+             return Mistake(ayah: word.ayah, number: word.number, expected: word.display, heard: near[k])
+         }
+     }
+@@ -210,6 +228,22 @@
+     /// Everything recited so far, judged (when the reciter stops).
+     public mutating func settleAll() -> [Mistake] { settle(before: position) }
+ 
++    /// Differences learners make in recitation without saying another word: the ending (a letter dropped,
++    /// added or changed at the end, as at a stop), and with OTHER_LEAD=1 an opening و or ف.
++    static func softDifference(_ a: String, _ b: String) -> Bool {
++        let env = ProcessInfo.processInfo.environment
++        var x = Array(a), y = Array(b)
++        if env["OTHER_LEAD"] == "1" {
++            if let f = x.first, "وف".contains(f), y.first != f { x.removeFirst() }
++            if let f = y.first, "وف".contains(f), x.first != f { y.removeFirst() }
++        }
++        if env["OTHER_END"] == "1" {
++            let n = min(x.count, y.count)
++            if abs(x.count - y.count) <= 1, x.prefix(n - (x.count == y.count ? 1 : 0)) == y.prefix(n - (x.count == y.count ? 1 : 0)) { return true }
++        }
++        return x == y
++    }
++
+     static func similarity(_ a: String, _ b: String) -> Double {
+         if a == b { return 1 }
+         let x = Array(a), y = Array(b)

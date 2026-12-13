@@ -174,3 +174,29 @@ anonymous usage counts (sessions, lengths, versions; never audio or words); the 
 - **Next to try:** keep 0.6 for heard letters that form no word, but flag a word whose heard letters are
   exactly another word of the Quran. Measure it on these clips and on §5's clean learner clips.
 - Limits: one professional reciter in a studio, and spliced words; learners' swaps may sound different.
+
+## 8. Flag a word heard as another word of the Quran (2026-12-13, `other-word/`)
+
+The rule: a hearing at or above 0.6 counts as said, unless its letters are exactly another word of the Quran
+(any word of 3 letters or more in the Hafs text, from dataset v3.8's `hafs-words.json`). Variants:
+- **endings soft:** a difference only at the end (a letter dropped, added or changed) is not another word,
+  since learners change endings at a stop;
+- **heard N times:** another word blocks the word only when heard so at least N times (each window hears a
+  word several times over).
+
+Experiment build: `other-word/RecitationTracker.experiment.swift` (env switches), diff in `tracker.diff`.
+
+| rule (0.6) | swapped word flagged (§7) | re-spliced flagged | flags / clean reciter window | omitted flagged (learners) | clean learner utt flagged | flags / clean learner utt | letter mistakes | haraka-only | false / marked utt |
+|---|---|---|---|---|---|---|---|---|---|
+| shipped | 11% | 0% | 0.01 | 79% | 10% | 0.12 | 3% | 5% | 0.04 |
+| other-word | 53% | 1% | 0.04 | 79% | 23% | 0.30 | 10% | 10% | 0.17 |
+| endings soft | 45% | 1% | 0.03 | 79% | 16% | 0.21 | 7% | 8% | 0.12 |
+| endings soft, heard twice | 44% | 0% | 0.03 | 79% | 15% | 0.19 | 7% | 8% | 0.11 |
+| **endings soft, heard 3 times** | **44%** | 0% | 0.03 | 79% | **14%** | 0.17 | 5% | 7% | 0.09 |
+| (also tried) opening و/ف soft too | 39% | 1% | 0.03 | 79% | 15% | 0.18 | 7% | 8% | 0.09 |
+
+- **The best trade: endings soft, heard 3 times.** Swaps caught go from 11% to 44% while clean learner
+  utterances flagged go from 10% to 14%; left-out words are unchanged (79%).
+- **The plain rule's false flags were mostly endings:** علموا heard as علم، أبلغ as أبلغه، عليهما as عليه.
+  Skipping words cut at the window's edge changed nothing; they are not cuts.
+- Not in Midad. Midad would need the Quran's word skeletons as a set (from its own bundled text).
