@@ -144,3 +144,33 @@ anonymous usage counts (sessions, lengths, versions; never audio or words); the 
 - Yazin (2026-12-11, on X): v3's model writes the expected final vowel in 96% of 281 swapped-vowel clips, a habit
   from the teacher it was distilled from; v4 is training to fix it. Our quran-ear may share the habit; the
   similar-word swap test is still unmeasured.
+
+## 7. A word said as a similar word (2026-12-13, `swap/`)
+
+- **Clips:** Ibrahim al-Asiri (Hafs, a whole recitation kept out of quran-ear's training), surahs 12, 16, 17, 18,
+  20 and 26 from mp3quran (sha256 as in dataset v3.8). 800 target words, each the middle of a 7-word window of
+  one ayah, in three versions:
+  - **swap:** the word's audio replaced by another word of his whose letters differ by one
+    (لعلكم → لجعلكم، عليك → عليه، قال → قبل), 821 clips;
+  - **control:** replaced by another reading of the very same word, to see what the splice alone costs, 472 clips;
+  - **clean:** untouched, 821 clips.
+- Word text and timings from dataset v3.8; the swapped word is never typed. Tilawa: telemetry off, ayahs whose
+  word count differs from ours skipped.
+
+| engine | swapped word flagged | same word re-spliced flagged | untouched word flagged | other flags / clean window |
+|---|---|---|---|---|
+| Midad + quran-ear at 1 | 78% | 1% | 0% | 0.11 |
+| Midad + quran-ear at 0.75 | 37% | 1% | 0% | 0.04 |
+| **Midad + quran-ear at 0.6 (shipped)** | **11%** | 0% | 0% | 0.01 |
+| Midad + quran-ear at 0.5 | 2% | 0% | 0% | 0.01 |
+| Tilawa v3 Lite | 2% | 0% | 0% | 0.00 |
+| Tilawa v3 Lite, with suspicions | 13% | 0% | 0% | 0.05 |
+
+- **quran-ear hears the other word.** At 1 the tracker flags 78% of swaps, so the ear does not write the
+  expected word over what was said (Yazin's v3 problem) in most cases.
+- **The 0.6 threshold throws it away.** A word one letter off is about 0.75–0.85 similar, so at 0.6 it counts
+  as said: 11% flagged. 0.6 was chosen for learners' bent letters (§5), and it costs this.
+- **Tilawa v3 misses swaps too** (2%; 13% with suspicions).
+- **Next to try:** keep 0.6 for heard letters that form no word, but flag a word whose heard letters are
+  exactly another word of the Quran. Measure it on these clips and on §5's clean learner clips.
+- Limits: one professional reciter in a studio, and spliced words; learners' swaps may sound different.
