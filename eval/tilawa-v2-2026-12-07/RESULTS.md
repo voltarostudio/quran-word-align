@@ -116,3 +116,31 @@ said when its letters (without alif and hamza) are this close to the text (1 = t
   Tilawa does not flag those either; they are al-Mu'allim's.
 - Not measured: a word replaced by a similar word (يعلمون for تعلمون), which a looser threshold lets pass.
 - Folding sound-alike letters (ض د ظ ذ ز, ص س ث, ط ت, ق ك, ح ه ع, غ خ) before comparing changed little.
+
+## 6. Tilawa v3 (`@tilawa/core` 2.4.0, 2026-12-13, `v3/`)
+
+Same clips and scoring as §1–2 (the audio rebuilt by `v3/regen.py`; `v3/score_v3.py` gives the v2 rows back exactly).
+Memorization defaults; Pronunciation Mode on in the last row. The v2 and v3 memorization runs sent Tilawa's
+anonymous usage counts (sessions, lengths, versions; never audio or words); the Pronunciation Mode run had
+`TILAWA_TELEMETRY=0`.
+
+| engine | omitted word flagged (931) | other flags / planted clip | clean flagged (467) | flags / clean | letter mistakes | haraka-only | false / marked utt |
+|---|---|---|---|---|---|---|---|
+| v2 Lite | 73% | 0.06 | 1% | 0.01 | 2% | 2% | 0.03 |
+| v2 Full | 73% | 0.06 | 3% | 0.03 | 2% | 2% | 0.04 |
+| v3 Lite | 70% | 0.06 | 1% | 0.01 | 2% | 2% | 0.04 |
+| v3 Full | 71% | 0.06 | 2% | 0.02 | 3% | 1% | 0.04 |
+| v3 Lite + Pronunciation Mode | – | – | 16% | 0.18 | 7% | 6% | 0.12 |
+| Midad + quran-ear at 0.6 (§5) | 79% | – | 10% | 0.12 | 3% | – | – |
+
+- **v3 is not better than v2 on our clips:** 70–71% of left-out words against 73%. Counting suspicions:
+  76% (v2 Lite 78%). Tilawa's own figure for v3 (81–83%, no false flags on 225 clean clips) is on its own
+  held-out learner set.
+- **Pronunciation Mode catches little of what the experts marked** (7% of letter mistakes) and flags 16% of clean
+  utterances, mostly ghunna (275), short vowels (99) and shadda (81). Part of that may be real tajweed slips the
+  experts' phonemes do not mark (ghunna length is not in them), so "false" overstates it for those classes.
+- **Midad with quran-ear still catches the most left-out words** (79%), at 0.12 flags per clean utterance against
+  Tilawa's 0.01.
+- Yazin (2026-12-11, on X): v3's model writes the expected final vowel in 96% of 281 swapped-vowel clips, a habit
+  from the teacher it was distilled from; v4 is training to fix it. Our quran-ear may share the habit; the
+  similar-word swap test is still unmeasured.
