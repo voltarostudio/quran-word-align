@@ -241,3 +241,26 @@ False notes on Basel's correct takes, v5 Lite: qalqalah 11, shadda 6, ghunna 6, 
   - **Madd against the reciter's own pace** (onset to next onset, in units of his median madd tabii).
   - **Its weak spots are ours to win:** letters (58.8% on their phone set) and qalqalah (61.4%), and qalqalah is
     v5's largest source of false notes on Basel's takes.
+
+### 9.1 Readers other than Basel (2026-12-17)
+
+Basel asked for a test that does not lean on his own reading. Two sets, Lite, telemetry off:
+
+- **QDAT** ([obadx/qdat](https://huggingface.co/datasets/obadx/qdat), MIT, for measuring only): 1,505 recordings of
+  al-Ma'idah 109 by 161 readers, each marked right or wrong by experts for three rules: the ghunna of the doubled
+  noon (word 12), ikhfa (word 13) and madd munfasil (words 6, 8, 11). Labels: 1 = right.
+- **Ibrahim al-Asiri** (a professional; never in quran-ear's training): 200 whole ayahs, 2,687 words, from surahs 12, 16,
+  17, 18, 20, 26 (seed 20261217). Every note is false.
+
+| | ghunna of «نّ»: flagged when wrong / when right | ikhfa: wrong / right | munfasil: wrong / right | QDAT all-right clips with a note | al-Asiri: ayahs with a note | notes / 1000 words |
+|---|---|---|---|---|---|---|
+| v3 (2.4) | 1% / 0% | 0% / 0% | 0% / 0% | 3% | 15% | 12.7 |
+| v5 (2.5) | 31% / 11% | 18% / 0.2% | 1% / 1% | 22% | 52% | 64.0 |
+
+- **Ikhfa is v5's real skill:** 18% of wrong ikhfa caught with 2 false notes in 804 right ones.
+- **The doubled-noon ghunna** is caught 31% of the time, but 11% of the right ones are flagged too.
+- **Madd munfasil** is not judged by design (optional lengths pass), so 1% says nothing.
+- **On a professional reciter** v5 notes 64 per 1,000 words (ghunna 71, shadda 41, tafkheem 20, qalqalah 14 in all),
+  five times v3, against Tilawa's own 10-13 on its 32 held-out studio reciters.
+- Together with §9: v5 hears real tajweed slips that v3 did not, on learners and on Basel, but its false notes
+  follow every voice that is not in its tuning set. A threshold per class, tuned on many readers, is what is missing.
