@@ -356,7 +356,7 @@ def build(aligned: Path, mp3quran: Path, audio: Path, out: Path, version: str, b
     n_checked = sum(len(v) for v in checked.values())
     totals = {"words": f"{len(words_rows) / 1e6:.2f} million", "reciters": str(len(reciters)),
               "hafs": str(by["hafs"]), "warsh": str(by["warsh"]), "qalun": str(by["qalun"]),
-              "others": "".join(f", {by[r]} of {RIWAYAH_NAMES[r]}" for r in RIWAYAT[3:] if by[r]),
+              "others": "".join(f", {by[r]} of {RIWAYAH_NAMES[r].replace('Al-', 'al-')}" for r in RIWAYAT[3:] if by[r]),
               "others_ar": "".join(f"، و{by[r]} برواية {RIWAYAH_NAMES_AR[r]}" for r in RIWAYAT[3:] if by[r]),
               "checked": f"{n_checked:,}",
               "differ": f"{len(differ):,}", "compared": f"{sum(q['ayahs_compared'] for q in quality):,}"}

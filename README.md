@@ -12,7 +12,7 @@ recording. It runs on a laptop without a GPU, or in the browser. [العربية
 - **[The dataset](https://github.com/voltarostudio/quran-word-align/releases/tag/dataset-v3.8)**: 139
   recitations from mp3quran.net (103 Hafs, 13 Warsh, 12 Qalun, 6 al-Duri, 2 Shu'bah, 2 al-Bazzi, 1 al-Susi), already timed word by word, with each
   reciter's own basmala and isti'adha, the basmala's words in each surah's file, whose voice says each file's basmala and isti'adha, and how each file opens, CC-BY 4.0.
-  [What is in it](dataset/README.md). Also on
+  [What is in it](https://github.com/voltarostudio/quran-word-align/blob/main/dataset/README.md). Also on
   [Hugging Face](https://huggingface.co/datasets/voltarostudio/quran-word-timings-mp3quran).
 
 It is the aligner [Midad](https://voltarostudio.com) builds its word timings with: they highlight each
@@ -23,10 +23,10 @@ word of the mushaf as the reciter reads it.
 - **A surah, part of one, several in a row (a juz), or one file per ayah.** It finds the ayahs
   itself; ayah timings are optional.
 - **It knows where a recording begins**: leave the surah out and it is found from what is heard (the
-  surah was right for all 224 recordings we tried, [eval/DETECT.md](eval/DETECT.md)).
+  surah was right for all 224 recordings we tried, [eval/DETECT.md](https://github.com/voltarostudio/quran-word-align/blob/main/eval/DETECT.md)).
 - **Seven riwayat: Hafs, Shu'bah, Warsh, Qalun, al-Bazzi, al-Susi and al-Duri (of Abu Amr)**, each on the King Fahd Complex's own text of that riwayah. The riwayah you
   say: it cannot be told reliably from the sound, since the riwayat share the mushaf's letters and the
-  model leans to Hafs where they differ ([eval/DETECT.md](eval/DETECT.md)).
+  model leans to Hafs where they differ ([eval/DETECT.md](https://github.com/voltarostudio/quran-word-align/blob/main/eval/DETECT.md)).
 - **A confidence for every word**, so you know which timings to trust and which to check.
 - **Repeats**: a reciter who goes back and reads words again is followed, and the words are listed
   again in the order heard.
@@ -39,7 +39,7 @@ word of the mushaf as the reciter reads it.
 Needs Python 3.10+ and [ffmpeg](https://ffmpeg.org).
 
 ```sh
-pip install git+https://github.com/voltarostudio/quran-word-align
+pip install quran-word-align
 
 quran-word-align file yasin.mp3 36                      # a recording of your own (Hafs)
 quran-word-align file recitation.mp3                    # where it begins, found from the recording
@@ -97,8 +97,8 @@ result = align_recording(36, Path("yasin.mp3"), words, Model())
 ## How good it is
 
 There is no exact reference for word timings, so these are checks, not an error rate. All but the
-last are made by [`eval/evaluate.py`](eval/evaluate.py) on mp3quran.net's recordings, with public data
-only; the numbers are in [eval/RESULTS.md](eval/RESULTS.md).
+last are made by [`eval/evaluate.py`](https://github.com/voltarostudio/quran-word-align/blob/main/eval/evaluate.py) on mp3quran.net's recordings, with public data
+only; the numbers are in [eval/RESULTS.md](https://github.com/voltarostudio/quran-word-align/blob/main/eval/RESULTS.md).
 
 - **Finding the ayahs.** On 203 surahs (28 reciters, three riwayat, 40 hours), every one of the
   10,871 ayahs was found. Where mp3quran's own ayah timings fit the recording, the ayah starts found
@@ -143,7 +143,7 @@ now aligned with them as context, which fixes some of these, not all.
    letter while the path was on it.
 
 The words are the King Fahd Glorious Quran Printing Complex's text of each riwayah, from its developer
-packages (version 3.0), split into words by [`tools/mushaf_words.py`](tools/mushaf_words.py) and never
+packages (version 3.0), split into words by [`tools/mushaf_words.py`](https://github.com/voltarostudio/quran-word-align/blob/main/tools/mushaf_words.py) and never
 typed by hand. A test pins each words file's SHA-256.
 
 ## Development
@@ -155,7 +155,7 @@ python eval/evaluate.py        # the accuracy numbers above (downloads ~5 GB of 
 sh dataset/align.sh OUT        # align the whole dataset (hours)
 ```
 
-The tests run on GitHub Actions on every push ([`.github/workflows/test.yml`](.github/workflows/test.yml)).
+The tests run on GitHub Actions on every push ([`.github/workflows/test.yml`](https://github.com/voltarostudio/quran-word-align/blob/main/.github/workflows/test.yml)).
 
 `demo/` is the browser version: `aligner.js` is `align.py` ported line by line, and gives the same
 timings (346 of 348 words within 40 ms on a test surah).
@@ -199,7 +199,7 @@ belong to their sources (mp3quran.net and others); this repository holds none.
 تحتاج إلى بايثون ٣٫١٠ أو أحدث، وإلى ffmpeg.
 
 ```sh
-pip install git+https://github.com/voltarostudio/quran-word-align
+pip install quran-word-align
 quran-word-align file yasin.mp3 36                    # تلاوة سورة يس من جهازك
 quran-word-align file recitation.mp3                  # تعرف الأداة من أين يبدأ التسجيل
 quran-word-align file juz30.mp3 78                    # سورٌ متتابعة، أولها النبأ
@@ -217,7 +217,7 @@ quran-word-align mp3quran 118 1 112                   # الفاتحة والإ�
 ليس لتوقيت الكلمات مرجعٌ دقيق يُقاس عليه، فهذه فحوصٌ لا نسبةُ خطأ. وأكثرها يُعاد بسكربت
 `eval/evaluate.py` على تسجيلات mp3quran ببياناتٍ عامة.
 
-- **مواضع الآيات:** وجدنا الآيات كلَّها، ١٠٨٧١ آية في ٢٠٣ سورة لثمانيةٍ وعشرين قارئًا. وحيث يوافق توقيتُ
+- **مواضع الآيات:** وجدنا الآيات كلَّها، ١٠٬٨٧١ آية في ٢٠٣ سورة لثمانيةٍ وعشرين قارئًا. وحيث يوافق توقيتُ
   الآيات في mp3quran التسجيلَ، تقع بداياتنا على ثانيةٍ أو أقل من بداياتهم في ٩٨٫٦٪ من الآيات برواية حفص،
   و١٠٠٪ برواية ورش، و٩٩٫٦٪ برواية قالون. وحيث لا يوافقه، كفاتحة
   الحصري ويوسف الشريم، يسمع النموذجُ أولَ كلمات الآية عند بدايتنا، وكلماتٍ أخرى عند بدايتهم.

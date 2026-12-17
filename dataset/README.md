@@ -19,7 +19,7 @@ configs:
 
 When each word of the Quran starts and ends in 139 recitations from
 [mp3quran.net](https://www.mp3quran.net): 103 in the reading of Hafs (some of them mujawwad),
-13 of Warsh, 12 of Qalun, 2 of Shu'bah, 2 of Al-Bazzi, 1 of Al-Susi, 6 of Al-Duri, about 11.07 million timed words. With them an app can light up each word of the mushaf as the reciter
+13 of Warsh, 12 of Qalun, 2 of Shu'bah, 2 of al-Bazzi, 1 of al-Susi, 6 of al-Duri, about 11.07 million timed words. With them an app can light up each word of the mushaf as the reciter
 reads it, cut a recitation word by word, or subtitle it.
 
 The timings are ours, made with [quran-word-align](https://github.com/voltarostudio/quran-word-align),
