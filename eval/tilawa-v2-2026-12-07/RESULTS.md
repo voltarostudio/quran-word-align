@@ -201,7 +201,7 @@ Experiment build: `other-word/RecitationTracker.experiment.swift` (env switches)
   Skipping words cut at the window's edge changed nothing; they are not cuts.
 - Not in Midad. Midad would need the Quran's word skeletons as a set (from its own bundled text).
 
-## 8. Tilawa v5 (core 2.5.0, 2026-12-17, `v5/`)
+## 9. Tilawa v5 (core 2.5.0, 2026-12-17, `v5/`)
 
 v5 adds a 2.2 MB word verifier (`tilawa-v5-word-microscope-int8@1`) to Pronunciation Mode. Telemetry off in every
 run. Lite unless named.
