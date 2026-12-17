@@ -264,3 +264,24 @@ Basel asked for a test that does not lean on his own reading. Two sets, Lite, te
   five times v3, against Tilawa's own 10-13 on its 32 held-out studio reciters.
 - Together with §9: v5 hears real tajweed slips that v3 did not, on learners and on Basel, but its false notes
   follow every voice that is not in its tuning set. A threshold per class, tuned on many readers, is what is missing.
+
+### 9.2 Our own checks on the same sets (2026-12-17)
+
+Our word-length check (compare.py, thresholds fixed on Basel's 40 pairs on 2026-11-29) against the dataset's 91 Hafs
+murattal reciters, with words timed by quran-word-align. Al-Mu'allim's numbers on al-Asiri come from job 1 (299 other
+ayahs, PyTorch float32, what Midad would show).
+
+| | QDAT: ghunna of «إنّك» caught / false | ikhfa | QDAT all-right clips flagged | al-Asiri: false notes / 1000 words |
+|---|---|---|---|---|
+| Tilawa v3 | 1% / 0% | 0% / 0% | 3% | 12.7 |
+| Tilawa v5 | 31% / 11% | 18% / 0.2% | 22% | 64 |
+| our length check | 15% / 30% | 0% / 0% | 93% (not counting "left out") | 37 |
+| al-Mu'allim (job 1) | not run | not run | not run | 102 |
+
+- **Our aligner barely hears QDAT:** median word confidence 0.17, against 0.91 on al-Asiri. These are learners on
+  phones, and every model of ours was trained on studio professionals. Timings that unsure make the length check
+  useless there: it is no better than chance on the ghunna (AUC 0.46) and weak on ikhfa (AUC 0.60, the wrong ones a
+  little shorter).
+- **On a professional** it gives 37 false notes per 1,000 words: fewer than v5 and al-Mu'allim, three times v3.
+- **The lesson that matters most:** before any tajweed rule, our listening model must hear learners' phone audio as
+  well as it hears studios. QDAT stays a test set; the training audio for that has to come from elsewhere.
