@@ -200,3 +200,44 @@ Experiment build: `other-word/RecitationTracker.experiment.swift` (env switches)
 - **The plain rule's false flags were mostly endings:** علموا heard as علم، أبلغ as أبلغه، عليهما as عليه.
   Skipping words cut at the window's edge changed nothing; they are not cuts.
 - Not in Midad. Midad would need the Quran's word skeletons as a set (from its own bundled text).
+
+## 8. Tilawa v5 (core 2.5.0, 2026-12-17, `v5/`)
+
+v5 adds a 2.2 MB word verifier (`tilawa-v5-word-microscope-int8@1`) to Pronunciation Mode. Telemetry off in every
+run. Lite unless named.
+
+**Iqra'Eval utterances** (same 2,873 as §6; experts' phoneme marks):
+
+| engine | clean flagged | flags / clean | letter mistakes | haraka-only | false / marked utt |
+|---|---|---|---|---|---|
+| v3 + Pronunciation (2.4) | 16% (76/467) | 0.18 | 7% (153/2233) | 6% (46/760) | 0.12 |
+| v5 + Pronunciation (2.5) | 67% (313/467) | 1.34 | 25% (556/2233) | 32% (243/760) | 0.51 |
+
+Flags on clean utterances, v5: ghunna 306, tafkheem 149, missing shadda 79, short vowel 77, qalqalah 63.
+
+**Basel's 40 planted mistakes** (laptop mic, each ayah read correctly and with one mistake):
+
+| engine | correct takes with a note | mistakes caught | madd | ghunna | qalqalah | letter | skip | repeat |
+|---|---|---|---|---|---|---|---|---|
+| v3 + Pronunciation (2.4) | 1/40 | 2/40 | 0/8 | 0/8 | 0/8 | 1/10 | 1/3 | 0/3 |
+| v5 Lite + Pronunciation | 25/40 | 8/40 | 1/8 | 1/8 | 2/8 | 3/10 | 1/3 | 0/3 |
+| v5 Full + Pronunciation | 26/40 | 9/40 | 1/8 | 1/8 | 2/8 | 3/10 | 2/3 | 0/3 |
+| al-Mu'allim (2026-12-01) | 32/40 | 30/40 | | | | | | |
+
+False notes on Basel's correct takes, v5 Lite: qalqalah 11, shadda 6, ghunna 6, tafkheem 5, short vowel 3.
+
+- **v5 hears more and is far louder.** It catches 3–5 times what v3 did, but flags two thirds of clean learner
+  utterances and 25 of Basel's 40 correct takes. Tilawa's "1 false alarm per 100" is per class on studio and phone
+  benchmarks where the audio is untouched and the expected text is changed; on real learners' and Basel's mic it does
+  not hold. Its own real-mistake test is 15 clips.
+- **What to learn from it, for our own model:**
+  - **Two models.** The tracker knows the ayah and hears what it expects (v3 wrote the expected final vowel in 96% of
+    swapped-vowel clips). The verifier gets only a crop of one word (with its neighbours, per-crop normalised) and a
+    CTC forced alignment to the expected phonemes, then compares them with the confusable alternatives. quran-ear may
+    share the tracker's habit; a small context-free word checker is the fix to try.
+  - **Negatives for free.** Keep the audio, change the phonemes the checker expects. Our 139 timed recitations give
+    word crops for every word of the mushaf; this needs no edited audio.
+  - **Thresholds per class,** and set on real phone learners, not on studio reciters.
+  - **Madd against the reciter's own pace** (onset to next onset, in units of his median madd tabii).
+  - **Its weak spots are ours to win:** letters (58.8% on their phone set) and qalqalah (61.4%), and qalqalah is
+    v5's largest source of false notes on Basel's takes.
