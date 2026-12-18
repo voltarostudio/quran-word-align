@@ -285,3 +285,11 @@ ayahs, PyTorch float32, what Midad would show).
 - **On a professional** it gives 37 false notes per 1,000 words: fewer than v5 and al-Mu'allim, three times v3.
 - **The lesson that matters most:** before any tajweed rule, our listening model must hear learners' phone audio as
   well as it hears studios. QDAT stays a test set; the training audio for that has to come from elsewhere.
+
+### 9.3 Correction (2026-12-18): Tilawa trained on QDAT
+
+`@tilawa/core` 2.5's model manifest (`dist/models-v3.json`, `trainingSources`) lists `obadx/qdat` among the v3
+listener's training sets, with everyayah, tlog, muaalem-annotated-v3, sobolev210/quran-recitation-errors and others.
+So §9.1's QDAT numbers are measured on audio Tilawa's listener has heard: they are an upper bound for Tilawa, not a
+fair test. Al-Asiri (§9.1, §9.2) is unaffected. A fair learner test needs readers no model here was trained on.
+Licences, for a fork: code MIT; v2/v3 listener weights CC BY 4.0 (NOTICE.md); the package ships int8 ONNX only.
