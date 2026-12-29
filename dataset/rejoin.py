@@ -13,7 +13,8 @@ def rejoin(d,rec,words,s,first,last):
     """`d` with ayahs first..last timed anew, from the start of `first` to the end of `last`."""
     own=[(a,*w) for a in range(first,last+1) for w in words[s,a]]
     before=words.get((s,first-1),[])[-CONTEXT:]; after=words.get((s,last+1),[])[:CONTEXT]
-    lo=max(0,min(w[1] for w in d[str(first)])/1000-1); hi=min(rec.seconds,max(w[2] for a in range(first,last+1) for w in d[str(a)])/1000+1)
+    lo=max(0,min(w[1] for a in range(first,last+1) for w in d[str(a)])/1000-1)      # the first ayah itself may have been put too late
+    hi=min(rec.seconds,max(w[2] for a in range(first,last+1) for w in d[str(a)])/1000+1)
     f0,f1=int(lo/FRAME),int(hi/FRAME)
     heard=align(rec.lp[f0:f1],[letters(t) for _,t in before]+[letters(o[2]) for o in own]+[letters(t) for _,t in after],repeat_from=len(before),repeat_to=len(before)+len(own))
     end=f1

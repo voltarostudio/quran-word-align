@@ -3,6 +3,12 @@
 What changed in each version of the dataset. What the files hold, and the licence, are in the
 [dataset card](README.md).
 
+## v3.9 — Where a reciter goes back
+
+- When a reciter went back over the end of one ayah into the next, the words of both ayahs could be timed at the same moment, and an ayah could last into the next one or beyond. 7,677 surahs held such places, 4,866 of them for a second or more. None is left.
+- 289 surahs were timed again from the recording: those the timings alone could not settle, those where ayahs read a second time had been pressed into another ayah, and 17 where an ayah's first reading had been missed.
+- 14 surahs that mp3quran replaced with new recordings are timed on the new files. `audio-sha256.csv` has their fingerprints.
+
 ## v3.8 — Marwan al-Akri complete
 
 - Marwan al-Akri (Qalun): mp3quran put files 106, 107 and 108 in order, so all 114 surahs are timed now.

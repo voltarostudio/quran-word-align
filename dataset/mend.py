@@ -4,6 +4,7 @@ the other's words for its own said again. Two ways to put it right:
 - choose(d): from the timings alone; where two ayahs contend, the reading whose words were heard best and run on in order is kept.
   A word is never left without a time: `lost` tells those that would be, for which the recording is needed."""
 import sys
+from bisect import bisect,insort
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).parent))
 MOMENT=300      # ms two words may share: a word's end is not exact
@@ -65,5 +66,12 @@ def choose(d):
             for y in v:
                 if y[1]<x[1]<y[2]: y[2]=x[1]
             v.append(list(x)); v.sort(key=lambda y:y[1])
+    # so does one said again, where the reciter is in its ayah and no other word has that moment
+    kept=sorted((y[1],y[2],int(b)) for b,v in out.items() for y in v); at={(a,k,s) for a,v in out.items() for k,s,*_ in v}
+    for s,e,a,k,c in w:
+        if c<.4 or (str(a),k,s) in at: continue
+        i=bisect(kept,(s,e,a)); near=kept[max(0,i-1):i+1]
+        if any(z[2]==a for z in near) and all(min(e,z[1])-max(s,z[0])<=0 for z in kept[max(0,i-3):i+3]): insort(kept,(s,e,a)); out[str(a)].append([k,s,e,c])
+    for v in out.values(): v.sort(key=lambda y:y[1])
     has=heard()
     return out,sorted(had-has)

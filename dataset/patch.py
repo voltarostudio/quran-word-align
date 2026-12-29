@@ -22,7 +22,7 @@ def wanting(new,old,surah,riwayah,seconds,replaced,looked_at=()):
     """What stops a surah: any problem in a replaced file's; else a kind of problem it did not have, or a word it had"""
     bad=problems(new,surah,riwayah,seconds)[0]
     if not replaced:
-        had=problems(old,surah,riwayah,seconds)[0]; k=kinds(had); bad=[b for b in bad if b not in had and (kinds([b])-k or 'lacks words' in b or 'same moment' in b)]
+        had=problems(old,surah,riwayah,seconds)[0]; k=kinds(had); bad=[b for b in bad if b not in had and (kinds([b])-k or 'lacks words' in b or 'same moment' in b or 'first heard' in b)]
         lost=spoken(old)-spoken(new); bad+=[f'loses {sorted(lost)[:8]}'] if lost else []
     return [b for b in bad if b not in looked_at]
 

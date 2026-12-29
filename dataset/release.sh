@@ -29,9 +29,14 @@ grep -qiE "Quran\.com|CC-BY|licen[cs]e" $NOTES && { echo "the notes give what is
 gh release view dataset-v$VERSION >/dev/null 2>&1 && { echo "dataset-v$VERSION is already published"; exit 1 }
 $PY -m pytest -q tests/
 
-echo "building $NAME"
-$PY dataset/build.py $V3/aligned $MP3QURAN $AUDIO $OUT --version $VERSION \
-    --basmala $V3/places.json --voices $V3/voices.json --surah-voices $V3/surah-voices.json > $V3/build-$VERSION.log 2>&1
+if [[ -n ${PATCHED:-} ]]; then      # made already by dataset/patch.py: PATCHED=1 dataset/release.sh VERSION
+    [[ -s $OUT.zip ]] || { echo "no $OUT.zip"; exit 1 }
+    cp $OUT/README.md dataset/README.md
+else
+    echo "building $NAME"
+    $PY dataset/build.py $V3/aligned $MP3QURAN $AUDIO $OUT --version $VERSION \
+        --basmala $V3/places.json --voices $V3/voices.json --surah-voices $V3/surah-voices.json > $V3/build-$VERSION.log 2>&1
+fi
 cmp -s dataset/README.md $OUT/README.md
 
 sed -i '' "s/dataset-v[0-9][0-9.]*[0-9]/dataset-v$VERSION/g" README.md
@@ -40,7 +45,7 @@ git commit -q -m "$TITLE
 
 $(cat $NOTES)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+Co-Authored-By: Claude Code <noreply@anthropic.com>"
 git push -q
 
 gh release create dataset-v$VERSION $OUT.zip --title "$TITLE" --notes-file <(cat $NOTES; printf '\nThe files, how they were made and the licence: [dataset card](https://github.com/voltarostudio/quran-word-align/blob/main/dataset/README.md).\n')

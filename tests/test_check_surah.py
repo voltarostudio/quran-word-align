@@ -92,3 +92,23 @@ def test_a_patch_refuses_what_is_worse_only():
     assert wanting(doubtful, d, 94, "hafs", sec, False)
     short = {**d, "8": d["8"][:-1]}
     assert any("loses" in p for p in wanting(short, d, 94, "hafs", sec, False))
+
+
+def test_an_ayah_first_heard_after_the_next_is_told():
+    """17 published surahs on 2026-12-29 (ajmi 70:7 and others): the ayah's first reading was missed, only the second timed."""
+    d, sec = surah()
+    t = d["4"][-1][2]
+    d["3"] = [[k, s + t, e + t, c] for k, s, e, c in d["3"]]
+    assert any("94:3 is first heard after 94:4" in p for p in problems(d, 94, "hafs", sec + 60)[0])
+
+
+def test_a_word_said_again_alone_stays():
+    """A word said twice with a long hold between; 6:25 of al-Banna's lost its second hearing."""
+    from mend import choose
+    d, _ = surah()
+    for a in "5678":
+        for w in d[a]:
+            w[1] += 20000; w[2] += 20000
+    k, s, e, _ = d["4"][1]
+    d["4"].append([k, s + 9000, e + 9000, 0.6])
+    assert choose(d)[0] == d

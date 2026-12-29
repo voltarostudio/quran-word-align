@@ -19,6 +19,8 @@ def problems(d,surah,riwayah,seconds):
             if w[1]<last-600 and again<1: out.append(f'{surah}:{a}:{w[0]} begins {last-w[1]} ms before the word ahead of it, and nothing is said twice')
             if w[2]>seconds*1000+100: out.append(f'{surah}:{a}:{w[0]} ends after the recording')
             last=w[1]
+    first={int(a):min(w[1] for w in v) for a,v in d.items() if v}
+    out+=[f'{surah}:{a} is first heard after {surah}:{a+1}: its own reading was missed (rejoin.py)' for a in sorted(first) if a+1 in first and first[a]>first[a+1]]
     if at_once(d)>=1: out.append(f'words of two ayahs run at the same moment for {at_once(d):.0f} s (mend.py)')
     if again>max(12,.2*total): out.append(f'{again} of {total} words are repeats: false ones, or a long tail that is not this surah')
     low=[w[3] for v in d.values() for w in v]; low=sum(x<.3 for x in low)/max(1,len(low))
