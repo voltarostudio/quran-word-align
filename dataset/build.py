@@ -156,6 +156,21 @@ def mp3quran_rows(mp3quran: Path, read_id: int, surah: int) -> list[dict]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def against_mp3quran(result: dict, rows: dict[int, dict]) -> tuple[int, list[dict]]:
+    """How many of a surah's ayahs mp3quran times too, and those that begin elsewhere than in its span."""
+    n, off = 0, []
+    for ayah in sorted(map(int, result)):
+        ws, r = result[str(ayah)], rows.get(ayah)
+        if not ws or not r:
+            continue
+        n += 1
+        start = min(w[1] for w in ws)
+        if not r["start_time"] - 500 <= start < r["end_time"]:
+            off.append({"ayah": ayah, "our_start_ms": start, "mp3quran_start_ms": r["start_time"],
+                        "mp3quran_end_ms": r["end_time"]})
+    return n, off
+
+
 def reciter_starts(row: dict) -> int | None:
     """Where the reciter's own voice begins in a surah's file, in ms: 0 when it opens in their voice, the end
     of what is said in another voice before it (an isti'adha, a basmala) otherwise; None when it cannot be told."""
@@ -264,17 +279,10 @@ def build(aligned: Path, mp3quran: Path, audio: Path, out: Path, version: str, b
             rows = ({int(r["ayah"]): r for r in mp3quran_rows(mp3quran, read_id, surah) if int(r["ayah"]) >= 1}
                     if read["timed"] and pinned.get(read_id, {}).get("compare_with_mp3quran", "1") == "1"
                     else {})       # mp3quran gives no ayah timings for this one, or only ours (added in December 2026)
-            for n in ayahs:
-                ws, r = result.get(str(n)), rows.get(n)
-                if not ws or not r:
-                    continue
-                compared += 1
-                start = min(w[1] for w in ws)
-                if r["start_time"] - 500 <= start < r["end_time"]:
-                    agree += 1
-                else:
-                    differ.append({"reciter": slug, "read_id": read_id, "surah": surah, "ayah": n, "our_start_ms": start,
-                                   "mp3quran_start_ms": r["start_time"], "mp3quran_end_ms": r["end_time"]})
+            n, off = against_mp3quran(result, rows)
+            compared += n
+            agree += n - len(off)
+            differ += [{"reciter": slug, "read_id": read_id, "surah": surah, **x} for x in off]
             for ayah, ws in result.items():
                 n_words += len(ws)
                 for word, start, end, conf in ws:
@@ -343,23 +351,28 @@ def build(aligned: Path, mp3quran: Path, audio: Path, out: Path, version: str, b
         w.writerow(["reciter", "riwayah", "surah", "ayah", "word", "start_ms", "end_ms", "confidence"])
         w.writerows(words_rows)
 
+    write_card(out, version, quality, reciters, differ, len(words_rows), sum(len(v) for v in checked.values()))
+
+
+def write_card(out: Path, version: str, quality: list[dict], reciters: list[dict], differ: list[dict], n_words: int,
+               n_checked: int) -> None:
+    """The dataset's page with this version's numbers, its licence and words files, and the zip. Used by patch.py too."""
     table = ["| Reciter | Riwayah | Surahs | Words timed | Median confidence | Confidence ≥ 0.7 | Ayahs where mp3quran puts them |",
              "|---|---|---|---|---|---|---|"]
     for q in quality:
         table.append(f"| {q['name_en']} | {RIWAYAH_NAMES[q['riwayah']]} | {q['surahs']} | {q['words_timed_pct']}% | "
-                     f"{q['median_confidence']:.2f} | {q['confident_pct']}% | "
-                     + (f"{q['agree_with_mp3quran_pct']}% |" if q["ayahs_compared"] else "no ayah timings |"))
-    names = {slug: name for _, slug, name in everyone.values()}
+                     f"{float(q['median_confidence']):.2f} | {q['confident_pct']}% | "
+                     + (f"{q['agree_with_mp3quran_pct']}% |" if int(q["ayahs_compared"]) else "no ayah timings |"))
+    names = {q["reciter"]: q["name_en"] for q in quality}
     worst = Counter((d["reciter"], d["surah"]) for d in differ).most_common(6)
     worst_text = ", ".join(f"{names[r]}, surah {s}: {n} ayahs" for (r, s), n in worst)
     by = Counter(r["riwayah"] for r in reciters)
-    n_checked = sum(len(v) for v in checked.values())
-    totals = {"words": f"{len(words_rows) / 1e6:.2f} million", "reciters": str(len(reciters)),
+    totals = {"words": f"{n_words / 1e6:.2f} million", "reciters": str(len(reciters)),
               "hafs": str(by["hafs"]), "warsh": str(by["warsh"]), "qalun": str(by["qalun"]),
               "others": "".join(f", {by[r]} of {RIWAYAH_NAMES[r].replace('Al-', 'al-')}" for r in RIWAYAT[3:] if by[r]),
               "others_ar": "".join(f"، و{by[r]} برواية {RIWAYAH_NAMES_AR[r]}" for r in RIWAYAT[3:] if by[r]),
               "checked": f"{n_checked:,}",
-              "differ": f"{len(differ):,}", "compared": f"{sum(q['ayahs_compared'] for q in quality):,}"}
+              "differ": f"{len(differ):,}", "compared": f"{sum(int(q['ayahs_compared']) for q in quality):,}"}
     readme = (HERE / "card.md").read_text(encoding="utf-8").replace("{version}", version)
     readme = readme.replace("{quality_table}", "\n".join(table)).replace("{worst_surahs}", worst_text)
     if not n_checked:                     # no words checked by ear yet: leave that line out

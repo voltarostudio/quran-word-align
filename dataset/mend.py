@@ -56,5 +56,14 @@ def choose(d):
     for i,j in zip(keep,keep[1:]+[None]):
         s,e,a,k,c=w[i]; nxt=w[j][0] if j is not None else e
         out[str(a)].append([k,s,min(e,nxt) if nxt>s else e,c])
-    had={(int(a),x[0]) for a,v in d.items() for x in v}; has={(int(a),x[0]) for a,v in out.items() for x in v}
+    had={(int(a),x[0]) for a,v in d.items() for x in v}; heard=lambda:{(int(a),x[0]) for a,v in out.items() for x in v}
+    # a word left out though nothing else is said there goes back
+    for a,k in sorted(had-heard()):
+        free=[x for x in d[str(a)] if x[0]==k and all(min(x[2],y[2])-max(x[1],y[1])<=MOMENT for b,v in out.items() if b!=str(a) for y in v)]
+        if free:
+            x=max(free,key=lambda x:x[3]); v=out[str(a)]
+            for y in v:
+                if y[1]<x[1]<y[2]: y[2]=x[1]
+            v.append(list(x)); v.sort(key=lambda y:y[1])
+    has=heard()
     return out,sorted(had-has)

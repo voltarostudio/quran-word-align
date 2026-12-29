@@ -63,3 +63,32 @@ def test_two_ayahs_at_one_moment_are_told_and_put_right():
     assert any("same moment" in p for p in problems(bad, 94, "hafs", 1000)[0])
     mended, lost = choose(bad)
     assert mended == good and lost == []
+
+
+def test_a_word_hardly_heard_at_the_end_keeps_its_time():
+    """neama-hassan 9:129 on 2026-12-29: the last three words, heard at 0.0, were left out with nothing else in their place."""
+    from mend import choose
+    d, _ = surah()
+    d["8"][-1][3] = 0.0
+    assert choose(d) == (d, [])
+
+
+def test_two_ayahs_that_touch_keep_their_words():
+    """jamaan-osaimi 13:11: ayah 12 began 80 ms before the last word of 11, and that word was dropped."""
+    from mend import choose
+    d, _ = surah()
+    d["4"][0][1] -= 180
+    d["3"][-1][1] += 0
+    d["3"][-1][1] = d["4"][0][1] + 80
+    assert choose(d)[1] == []
+
+
+def test_a_patch_refuses_what_is_worse_only():
+    from patch import wanting
+    d, sec = surah()
+    doubtful = {a: [[k, s, e, 0.1] for k, s, e, _ in ws] for a, ws in d.items()}
+    assert wanting(doubtful, doubtful, 94, "hafs", sec, False) == []          # it was so already
+    assert wanting(doubtful, doubtful, 94, "hafs", sec, True)                 # but not in a file aligned anew
+    assert wanting(doubtful, d, 94, "hafs", sec, False)
+    short = {**d, "8": d["8"][:-1]}
+    assert any("loses" in p for p in wanting(short, d, 94, "hafs", sec, False))
