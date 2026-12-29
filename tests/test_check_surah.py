@@ -35,3 +35,10 @@ def test_a_tail_that_is_not_the_surah_is_told():
 def test_times_past_the_recording_are_told():
     d, sec = surah()
     assert problems(d, 94, "hafs", sec / 2)[0]
+
+
+def test_ayahs_read_again_pressed_into_one_are_told():
+    d, sec = surah()
+    t = d["8"][-1][2]
+    d["8"] += [[w[0], t + (k * 3 + i) * 500, t + (k * 3 + i + 1) * 500, 0.2] for k in range(7) for i, w in enumerate(d["8"])]
+    assert any("rejoin" in p for p in problems(d, 94, "hafs", sec + 60)[0])

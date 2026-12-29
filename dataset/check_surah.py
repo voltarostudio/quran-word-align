@@ -10,7 +10,8 @@ def problems(d,surah,riwayah,seconds):
     for a,n in sorted(want.items()):
         got=d.get(str(a),[]); miss=set(range(1,n+1))-{w[0] for w in got}
         if miss: out.append(f'{surah}:{a} lacks words {sorted(miss)}')
-        again+=len(got)-len({w[0] for w in got}); total+=len(got)
+        extra=len(got)-len({w[0] for w in got}); again+=extra; total+=len(got)
+        if extra>max(12,1.5*n) and sum(w[3]<.4 for w in got)>=8: out.append(f'{surah}:{a} is said {len(got)/n:.0f} times over, doubtfully: other ayahs read again there? (rejoin.py)')
         for w in got:
             if w[2]<=w[1]: out.append(f'{surah}:{a}:{w[0]} has no length')
             if w[1]<last-600 and again<1: out.append(f'{surah}:{a}:{w[0]} begins {last-w[1]} ms before the word ahead of it, and nothing is said twice')
