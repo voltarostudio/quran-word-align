@@ -2,6 +2,8 @@
 import json,subprocess,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).parent.parent))
+sys.path.insert(0,str(Path(__file__).parent))
+from mend import seconds as at_once
 from quran_word_align.align import mushaf_words
 def problems(d,surah,riwayah,seconds):
     out=[]; words=mushaf_words(riwayah) if callable(mushaf_words) else mushaf_words
@@ -17,6 +19,7 @@ def problems(d,surah,riwayah,seconds):
             if w[1]<last-600 and again<1: out.append(f'{surah}:{a}:{w[0]} begins {last-w[1]} ms before the word ahead of it, and nothing is said twice')
             if w[2]>seconds*1000+100: out.append(f'{surah}:{a}:{w[0]} ends after the recording')
             last=w[1]
+    if at_once(d)>=1: out.append(f'words of two ayahs run at the same moment for {at_once(d):.0f} s (mend.py)')
     if again>max(12,.2*total): out.append(f'{again} of {total} words are repeats: false ones, or a long tail that is not this surah')
     low=[w[3] for v in d.values() for w in v]; low=sum(x<.3 for x in low)/max(1,len(low))
     if low>.02: out.append(f'{low:.0%} of words hardly heard')
