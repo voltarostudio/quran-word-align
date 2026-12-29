@@ -8,6 +8,7 @@ What changed in each version of the dataset. What the files hold, and the licenc
 - When a reciter went back over the end of one ayah into the next, the words of both ayahs could be timed at the same moment, and an ayah could last into the next one or beyond. 7,677 surahs held such places, 4,866 of them for a second or more. None is left.
 - 289 surahs were timed again from the recording: those the timings alone could not settle, those where ayahs read a second time had been pressed into another ayah, and 17 where an ayah's first reading had been missed.
 - 14 surahs that mp3quran replaced with new recordings are timed on the new files. `audio-sha256.csv` has their fingerprints.
+- Known gap: some places where a reciter goes back are still unmarked. The words he repeats are then missing, or part of them is timed as the next ayah. Two are confirmed: Abdulmohsen Al-Qasim 33:30-32 and Muhammad Qeniwa (Qalun) 100:4-5.
 
 ## v3.8 — Marwan al-Akri complete
 
