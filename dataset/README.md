@@ -15,11 +15,11 @@ configs:
   data_files: words.csv
 ---
 
-# Quran word timings on mp3quran.net recordings (v3.8)
+# Quran word timings on mp3quran.net recordings (v3.9)
 
 When each word of the Quran starts and ends in 139 recitations from
 [mp3quran.net](https://www.mp3quran.net): 103 in the reading of Hafs (some of them mujawwad),
-13 of Warsh, 12 of Qalun, 2 of Shu'bah, 2 of al-Bazzi, 1 of al-Susi, 6 of al-Duri, about 11.07 million timed words. With them an app can light up each word of the mushaf as the reciter
+13 of Warsh, 12 of Qalun, 2 of Shu'bah, 2 of al-Bazzi, 1 of al-Susi, 6 of al-Duri, about 11.06 million timed words. With them an app can light up each word of the mushaf as the reciter
 reads it, cut a recitation word by word, or subtitle it.
 
 The timings are ours, made with [quran-word-align](https://github.com/voltarostudio/quran-word-align),
@@ -85,150 +85,150 @@ Reciter by reciter, on the whole dataset:
 | Reciter | Riwayah | Surahs | Words timed | Median confidence | Confidence ≥ 0.7 | Ayahs where mp3quran puts them |
 |---|---|---|---|---|---|---|
 | Mishary Alafasy | Hafs | 114 | 100.0% | 0.85 | 84.7% | 99.52% |
-| Mahmoud Khalil Al-Husary | Hafs | 114 | 100.0% | 0.86 | 91.1% | 99.17% |
+| Mahmoud Khalil Al-Husary | Hafs | 114 | 100.0% | 0.86 | 91.2% | 99.17% |
 | Muhammad Siddiq Al-Minshawi | Hafs | 114 | 100.0% | 0.85 | 84.5% | 96.92% |
 | Abdul Basit Abdul Samad | Hafs | 114 | 100.0% | 0.86 | 86.4% | 99.87% |
-| Abdul Rahman Al-Sudais | Hafs | 114 | 100.0% | 0.85 | 80.6% | 98.7% |
-| Saud Al-Shuraim | Hafs | 114 | 100.0% | 0.85 | 81.6% | 93.66% |
-| Saad Al-Ghamdi | Hafs | 114 | 100.0% | 0.85 | 82.7% | 99.02% |
-| Yasser Al-Dosari | Hafs | 114 | 100.0% | 0.86 | 84.3% | 98.52% |
-| Nasser Al-Qatami | Hafs | 114 | 100.0% | 0.84 | 81.1% | 98.01% |
-| Ahmad Al-Ajmi | Hafs | 114 | 100.0% | 0.83 | 78.9% | 96.49% |
-| Muhammad Ayyub | Hafs | 114 | 100.0% | 0.88 | 89.2% | 99.73% |
+| Abdul Rahman Al-Sudais | Hafs | 114 | 100.0% | 0.85 | 80.6% | 98.75% |
+| Saud Al-Shuraim | Hafs | 114 | 100.0% | 0.85 | 81.6% | 93.92% |
+| Saad Al-Ghamdi | Hafs | 114 | 100.0% | 0.85 | 82.7% | 99.04% |
+| Yasser Al-Dosari | Hafs | 114 | 100.0% | 0.86 | 84.4% | 98.56% |
+| Nasser Al-Qatami | Hafs | 114 | 100.0% | 0.84 | 81.3% | 98.01% |
+| Ahmad Al-Ajmi | Hafs | 114 | 100.0% | 0.83 | 79.1% | 96.63% |
+| Muhammad Ayyub | Hafs | 114 | 100.0% | 0.88 | 89.3% | 99.73% |
 | Abu Bakr Al-Shatri | Hafs | 114 | 100.0% | 0.83 | 79.8% | 99.26% |
-| Abdullah Awad Al-Juhani | Hafs | 114 | 100.0% | 0.87 | 83.3% | 93.82% |
-| Ali Jaber | Hafs | 114 | 100.0% | 0.84 | 83.1% | 99.28% |
-| Khalid Al-Jaleel | Hafs | 114 | 100.0% | 0.83 | 79.3% | 94.16% |
-| Bandar Baleela | Hafs | 114 | 100.0% | 0.83 | 78.4% | 98.52% |
-| Idris Abkar | Hafs | 114 | 100.0% | 0.82 | 78.3% | 97.05% |
-| Fares Abbad | Hafs | 114 | 100.0% | 0.87 | 86.8% | 99.23% |
-| Salah Bukhatir | Hafs | 114 | 100.0% | 0.83 | 78.7% | 98.6% |
-| Abdullah Basfar | Hafs | 114 | 100.0% | 0.85 | 84.1% | 98.08% |
-| Muhammad Al-Tablawi | Hafs | 114 | 100.0% | 0.85 | 84.8% | 98.11% |
-| Yassin Al-Jazairi | Warsh | 114 | 100.0% | 0.84 | 81.7% | 99.07% |
-| Laayoun El Kouchi | Warsh | 114 | 100.0% | 0.83 | 78.4% | 98.58% |
-| Omar Al-Kazabri | Warsh | 114 | 100.0% | 0.83 | 81.5% | 99.32% |
-| Mahmoud Khalil Al-Husary (Warsh) | Warsh | 114 | 100.0% | 0.84 | 87.8% | 99.79% |
-| Ali Al-Hudhaifi (Qalun) | Qalun | 114 | 100.0% | 0.83 | 82.7% | 99.74% |
-| Mahmoud Khalil Al-Husary (Qalun) | Qalun | 114 | 100.0% | 0.86 | 90.6% | 99.42% |
-| Al-Dokali Muhammad Al-Alim (Qalun) | Qalun | 114 | 100.0% | 0.85 | 85.1% | 99.11% |
-| Ibrahim Al-Akdar | Hafs | 114 | 100.0% | 0.85 | 86.8% | 99.92% |
-| Ibrahim Al-Asiri | Hafs | 114 | 100.0% | 0.80 | 73.8% | 93.6% |
-| Ahmad Al-Hawashi | Hafs | 114 | 100.0% | 0.79 | 70.5% | 96.42% |
-| Ahmad Saber | Hafs | 114 | 100.0% | 0.82 | 79.2% | 99.13% |
-| Ahmad Nauina | Hafs | 114 | 100.0% | 0.88 | 90.0% | 99.82% |
-| Akram Alalaqmi | Hafs | 114 | 100.0% | 0.85 | 83.6% | 98.85% |
-| Alzain Mohammad Ahmad | Hafs | 114 | 100.0% | 0.83 | 79.0% | 99.01% |
-| Tawfeeq As-Sayegh | Hafs | 114 | 100.0% | 0.84 | 82.8% | 99.28% |
-| Khaled Al-Qahtani | Hafs | 114 | 100.0% | 0.85 | 82.1% | 97.53% |
-| Khalid Abdulkafi | Hafs | 114 | 100.0% | 0.83 | 80.4% | 98.27% |
-| Khalifa Altunaiji | Hafs | 114 | 100.0% | 0.84 | 83.0% | 99.28% |
+| Abdullah Awad Al-Juhani | Hafs | 114 | 100.0% | 0.87 | 83.3% | 94.28% |
+| Ali Jaber | Hafs | 114 | 100.0% | 0.84 | 83.2% | 99.28% |
+| Khalid Al-Jaleel | Hafs | 114 | 100.0% | 0.83 | 79.4% | 94.22% |
+| Bandar Baleela | Hafs | 114 | 100.0% | 0.83 | 78.5% | 98.6% |
+| Idris Abkar | Hafs | 114 | 100.0% | 0.82 | 78.3% | 97.06% |
+| Fares Abbad | Hafs | 114 | 100.0% | 0.87 | 86.9% | 99.34% |
+| Salah Bukhatir | Hafs | 114 | 100.0% | 0.83 | 78.7% | 98.59% |
+| Abdullah Basfar | Hafs | 114 | 100.0% | 0.85 | 84.2% | 98.16% |
+| Muhammad Al-Tablawi | Hafs | 114 | 100.0% | 0.85 | 84.9% | 98.11% |
+| Yassin Al-Jazairi | Warsh | 114 | 100.0% | 0.84 | 81.7% | 99.08% |
+| Laayoun El Kouchi | Warsh | 114 | 100.0% | 0.83 | 78.4% | 98.62% |
+| Omar Al-Kazabri | Warsh | 114 | 100.0% | 0.83 | 81.6% | 99.32% |
+| Mahmoud Khalil Al-Husary (Warsh) | Warsh | 114 | 100.0% | 0.84 | 87.9% | 99.79% |
+| Ali Al-Hudhaifi (Qalun) | Qalun | 114 | 100.0% | 0.83 | 82.7% | 99.76% |
+| Mahmoud Khalil Al-Husary (Qalun) | Qalun | 114 | 100.0% | 0.86 | 90.7% | 99.46% |
+| Al-Dokali Muhammad Al-Alim (Qalun) | Qalun | 114 | 100.0% | 0.85 | 85.1% | 99.13% |
+| Ibrahim Al-Akdar | Hafs | 114 | 100.0% | 0.85 | 86.9% | 99.92% |
+| Ibrahim Al-Asiri | Hafs | 114 | 100.0% | 0.80 | 73.9% | 93.65% |
+| Ahmad Al-Hawashi | Hafs | 114 | 100.0% | 0.79 | 70.5% | 96.7% |
+| Ahmad Saber | Hafs | 114 | 100.0% | 0.82 | 79.2% | 99.17% |
+| Ahmad Nauina | Hafs | 114 | 100.0% | 0.88 | 90.1% | 99.82% |
+| Akram Alalaqmi | Hafs | 114 | 100.0% | 0.85 | 83.7% | 98.85% |
+| Alzain Mohammad Ahmad | Hafs | 114 | 100.0% | 0.83 | 79.1% | 99.12% |
+| Tawfeeq As-Sayegh | Hafs | 114 | 100.0% | 0.84 | 82.9% | 99.29% |
+| Khaled Al-Qahtani | Hafs | 114 | 100.0% | 0.85 | 82.2% | 97.56% |
+| Khalid Abdulkafi | Hafs | 114 | 100.0% | 0.83 | 80.4% | 98.32% |
+| Khalifa Altunaiji | Hafs | 114 | 100.0% | 0.84 | 83.1% | 99.28% |
 | Dawood Hamza | Hafs | 114 | 100.0% | 0.85 | 81.6% | 97.69% |
-| Rachid Belalya (Warsh) | Warsh | 114 | 100.0% | 0.83 | 82.8% | no ayah timings |
-| Sahl Yassin | Hafs | 114 | 100.0% | 0.85 | 81.1% | 97.69% |
-| Zaki Daghistani | Hafs | 114 | 100.0% | 0.84 | 84.4% | 98.91% |
+| Rachid Belalya (Warsh) | Warsh | 114 | 100.0% | 0.83 | 83.3% | no ayah timings |
+| Sahl Yassin | Hafs | 114 | 100.0% | 0.85 | 81.3% | 97.71% |
+| Zaki Daghistani | Hafs | 114 | 100.0% | 0.84 | 84.4% | 98.93% |
 | Shirazad Taher | Hafs | 114 | 100.0% | 0.83 | 79.6% | 99.15% |
-| Saber Abdulhakm | Hafs | 114 | 100.0% | 0.85 | 80.7% | 98.83% |
-| Saleh Alsahood | Hafs | 114 | 100.0% | 0.83 | 79.8% | 98.28% |
-| Saleh Al-Habdan | Hafs | 114 | 100.0% | 0.82 | 77.9% | 97.1% |
-| Salah Albudair | Hafs | 114 | 100.0% | 0.84 | 82.2% | 97.92% |
-| Salah Alhashim | Hafs | 114 | 100.0% | 0.83 | 82.9% | 99.28% |
-| Adel Ryyan | Hafs | 114 | 100.0% | 0.84 | 79.7% | 97.56% |
-| Abdelbari Al-Toubayti | Hafs | 114 | 100.0% | 0.83 | 78.3% | 99.01% |
+| Saber Abdulhakm | Hafs | 114 | 100.0% | 0.85 | 80.7% | 98.89% |
+| Saleh Alsahood | Hafs | 114 | 100.0% | 0.83 | 79.9% | 98.28% |
+| Saleh Al-Habdan | Hafs | 114 | 100.0% | 0.82 | 78.1% | 97.14% |
+| Salah Albudair | Hafs | 114 | 100.0% | 0.84 | 82.2% | 98.04% |
+| Salah Alhashim | Hafs | 114 | 100.0% | 0.83 | 82.9% | 99.31% |
+| Adel Ryyan | Hafs | 114 | 100.0% | 0.84 | 79.9% | 97.58% |
+| Abdelbari Al-Toubayti | Hafs | 114 | 100.0% | 0.83 | 78.3% | 99.02% |
 | Abdulbari Mohammad | Hafs | 114 | 100.0% | 0.83 | 82.1% | 99.45% |
-| Abdulbasit Abdulsamad (Mujawwad) | Hafs | 114 | 100.0% | 0.83 | 87.9% | 97.93% |
-| Abdulbasit Abdulsamad (Warsh) | Warsh | 114 | 100.0% | 0.85 | 86.0% | no ayah timings |
-| Abdul Aziz Al-Ahmad | Hafs | 114 | 100.0% | 0.88 | 84.9% | 97.43% |
-| Abdulaziz Az-Zahrani | Hafs | 114 | 100.0% | 0.84 | 81.3% | 96.91% |
-| Abdullah Albuajan | Hafs | 114 | 99.96% | 0.86 | 83.5% | 98.97% |
-| Abdullah Al-Mattrod | Hafs | 114 | 100.0% | 0.85 | 84.6% | 99.17% |
-| Abdullah Khayyat | Hafs | 114 | 100.0% | 0.79 | 68.9% | 99.1% |
-| Abdulrasheed Soufi (Susi) | Al-Susi | 114 | 100.0% | 0.82 | 78.4% | 98.54% |
-| Abdulmohsin Al-Harthy | Hafs | 114 | 100.0% | 0.82 | 77.0% | 99.13% |
-| Abdulmohsen Al-Qasim | Hafs | 114 | 100.0% | 0.86 | 83.6% | 92.1% |
-| Abdulmohsin Al-Obaikan | Hafs | 114 | 99.99% | 0.80 | 71.3% | 98.08% |
-| Abdulhadi Kanakeri | Hafs | 114 | 100.0% | 0.86 | 85.0% | 99.28% |
-| Abdulwadood Haneef | Hafs | 114 | 100.0% | 0.84 | 79.6% | 98.54% |
-| Abdulwali Al-Arkani | Hafs | 114 | 99.99% | 0.85 | 82.8% | 99.21% |
-| Ali Alhuthaifi | Hafs | 114 | 100.0% | 0.83 | 82.1% | 87.16% |
+| Abdulbasit Abdulsamad (Mujawwad) | Hafs | 114 | 100.0% | 0.83 | 88.0% | 97.93% |
+| Abdulbasit Abdulsamad (Warsh) | Warsh | 114 | 100.0% | 0.85 | 86.1% | no ayah timings |
+| Abdul Aziz Al-Ahmad | Hafs | 114 | 100.0% | 0.88 | 85.1% | 97.58% |
+| Abdulaziz Az-Zahrani | Hafs | 114 | 100.0% | 0.84 | 81.4% | 96.92% |
+| Abdullah Albuajan | Hafs | 114 | 99.96% | 0.86 | 83.5% | 99.04% |
+| Abdullah Al-Mattrod | Hafs | 114 | 100.0% | 0.85 | 84.6% | 99.21% |
+| Abdullah Khayyat | Hafs | 114 | 100.0% | 0.79 | 68.9% | 99.25% |
+| Abdulrasheed Soufi (Susi) | Al-Susi | 114 | 100.0% | 0.82 | 78.4% | 98.62% |
+| Abdulmohsin Al-Harthy | Hafs | 114 | 100.0% | 0.82 | 77.0% | 99.17% |
+| Abdulmohsen Al-Qasim | Hafs | 114 | 100.0% | 0.86 | 83.7% | 92.4% |
+| Abdulmohsin Al-Obaikan | Hafs | 114 | 99.99% | 0.80 | 71.3% | 98.25% |
+| Abdulhadi Kanakeri | Hafs | 114 | 100.0% | 0.86 | 85.1% | 99.28% |
+| Abdulwadood Haneef | Hafs | 114 | 100.0% | 0.84 | 79.5% | 98.6% |
+| Abdulwali Al-Arkani | Hafs | 114 | 99.99% | 0.86 | 82.8% | 99.23% |
+| Ali Alhuthaifi | Hafs | 114 | 100.0% | 0.83 | 82.2% | 87.16% |
 | Ali Hajjaj Alsouasi | Hafs | 114 | 100.0% | 0.87 | 88.9% | 99.84% |
-| Emad Hafez | Hafs | 114 | 100.0% | 0.86 | 87.5% | 100.0% |
-| Nabil Al Rifay | Hafs | 114 | 100.0% | 0.82 | 78.5% | 98.94% |
-| Neamah Al-Hassan | Hafs | 114 | 100.0% | 0.81 | 74.2% | 98.32% |
-| Hani Arrifai | Hafs | 114 | 99.99% | 0.84 | 81.1% | 99.05% |
-| Waleed Alnaehi (Qalun) | Qalun | 114 | 100.0% | 0.84 | 80.6% | no ayah timings |
-| Mohammad Al-Airawy (Warsh) | Warsh | 114 | 100.0% | 0.83 | 81.8% | no ayah timings |
-| Mohammad Saleh Alim Shah | Hafs | 114 | 100.0% | 0.84 | 80.5% | 99.09% |
-| Mohammad Abdullkarem | Hafs | 114 | 100.0% | 0.87 | 83.0% | 95.04% |
-| Mahmoud Khalil Al-Hussary (Mujawwad) | Hafs | 114 | 100.0% | 0.85 | 91.7% | 99.6% |
-| Mahmoud Ali  Albanna (Mujawwad) | Hafs | 114 | 99.99% | 0.76 | 66.9% | 97.23% |
+| Emad Hafez | Hafs | 114 | 100.0% | 0.86 | 87.6% | 100.0% |
+| Nabil Al Rifay | Hafs | 114 | 100.0% | 0.82 | 78.5% | 98.99% |
+| Neamah Al-Hassan | Hafs | 114 | 100.0% | 0.81 | 74.2% | 98.4% |
+| Hani Arrifai | Hafs | 114 | 99.99% | 0.84 | 81.1% | 99.09% |
+| Waleed Alnaehi (Qalun) | Qalun | 114 | 100.0% | 0.84 | 80.7% | no ayah timings |
+| Mohammad Al-Airawy (Warsh) | Warsh | 114 | 100.0% | 0.83 | 81.9% | no ayah timings |
+| Mohammad Saleh Alim Shah | Hafs | 114 | 100.0% | 0.84 | 80.5% | 99.18% |
+| Mohammad Abdullkarem | Hafs | 114 | 100.0% | 0.87 | 83.1% | 94.99% |
+| Mahmoud Khalil Al-Hussary (Mujawwad) | Hafs | 114 | 100.0% | 0.85 | 91.8% | 99.6% |
+| Mahmoud Ali  Albanna (Mujawwad) | Hafs | 114 | 99.99% | 0.76 | 67.0% | 97.23% |
 | Muftah Alsaltany (Duri) | Al-Duri | 114 | 100.0% | 0.80 | 75.4% | no ayah timings |
-| Maher Al Meaqli (Mujawwad) | Hafs | 114 | 100.0% | 0.86 | 87.3% | 99.84% |
-| Mohammad Saayed (Warsh) | Warsh | 114 | 100.0% | 0.81 | 77.1% | 8.95% |
+| Maher Al Meaqli (Mujawwad) | Hafs | 114 | 100.0% | 0.86 | 87.4% | 99.84% |
+| Mohammad Saayed (Warsh) | Warsh | 114 | 100.0% | 0.81 | 77.2% | 8.95% |
 | Abdulrahman Alsuwayid | Hafs | 114 | 100.0% | 0.81 | 75.9% | 14.22% |
-| Ahmad Talib bin Humaid | Hafs | 114 | 100.0% | 0.83 | 79.8% | 11.4% |
-| Noreen Mohammad Siddiq (Duri) | Al-Duri | 114 | 100.0% | 0.80 | 74.9% | no ayah timings |
-| Majed Al-Zamil | Hafs | 114 | 100.0% | 0.83 | 78.8% | 94.76% |
-| Khalid Almohana | Hafs | 114 | 100.0% | 0.87 | 88.0% | 95.62% |
+| Ahmad Talib bin Humaid | Hafs | 114 | 100.0% | 0.83 | 80.0% | 11.4% |
+| Noreen Mohammad Siddiq (Duri) | Al-Duri | 114 | 100.0% | 0.80 | 75.0% | no ayah timings |
+| Majed Al-Zamil | Hafs | 114 | 100.0% | 0.83 | 78.9% | 94.9% |
+| Khalid Almohana | Hafs | 114 | 100.0% | 0.87 | 88.1% | 95.62% |
 | Ibrahim Aldosari (Warsh) | Warsh | 114 | 100.0% | 0.85 | 86.5% | no ayah timings |
-| Jamaan Alosaimi | Hafs | 114 | 100.0% | 0.83 | 79.2% | 97.64% |
-| Yousef Bin Noah Ahmad | Hafs | 114 | 100.0% | 0.84 | 80.7% | 93.6% |
+| Jamaan Alosaimi | Hafs | 114 | 100.0% | 0.83 | 79.3% | 97.87% |
+| Yousef Bin Noah Ahmad | Hafs | 114 | 100.0% | 0.84 | 80.7% | 93.73% |
 | Mohammad Rashad Alshareef | Hafs | 114 | 100.0% | 0.84 | 83.7% | 99.55% |
-| Ahmed Al-trabulsi (Qalun) | Qalun | 114 | 100.0% | 0.85 | 84.8% | no ayah timings |
+| Ahmed Al-trabulsi (Qalun) | Qalun | 114 | 100.0% | 0.85 | 84.9% | no ayah timings |
 | Ahmed Al-trabulsi | Hafs | 114 | 100.0% | 0.83 | 81.2% | 99.36% |
-| Ahmed Amer | Hafs | 114 | 100.0% | 0.85 | 83.8% | 98.52% |
+| Ahmed Amer | Hafs | 114 | 100.0% | 0.85 | 83.9% | 98.52% |
 | Alfateh Alzubair (Duri) | Al-Duri | 114 | 100.0% | 0.80 | 73.5% | no ayah timings |
 | Tareq Abdulgani daawob (Qalun) | Qalun | 114 | 100.0% | 0.85 | 84.8% | no ayah timings |
-| Wadeea Al-Yamani | Hafs | 114 | 99.99% | 0.85 | 84.3% | 99.23% |
-| Raad Al Kurdi | Hafs | 114 | 100.0% | 0.82 | 78.1% | 95.61% |
-| Abdulrahman Aloosi | Hafs | 114 | 100.0% | 0.86 | 85.1% | 98.88% |
-| Mohammad Khalil Al-Qari | Hafs | 114 | 100.0% | 0.82 | 75.4% | 98.89% |
-| Ibrahim Aldosari | Hafs | 114 | 100.0% | 0.86 | 86.5% | 98.69% |
+| Wadeea Al-Yamani | Hafs | 114 | 99.99% | 0.85 | 84.4% | 99.23% |
+| Raad Al Kurdi | Hafs | 114 | 100.0% | 0.82 | 78.1% | 95.69% |
+| Abdulrahman Aloosi | Hafs | 114 | 100.0% | 0.86 | 85.2% | 98.88% |
+| Mohammad Khalil Al-Qari | Hafs | 114 | 100.0% | 0.82 | 75.5% | 99.05% |
+| Ibrahim Aldosari | Hafs | 114 | 100.0% | 0.86 | 87.4% | 99.09% |
 | Abdulrahman Al-Majed | Hafs | 114 | 100.0% | 0.82 | 77.7% | 99.07% |
 | Abdullah Al-Mousa | Hafs | 114 | 100.0% | 0.83 | 78.4% | 94.76% |
 | Abdullah Al-Khalaf | Hafs | 114 | 100.0% | 0.84 | 80.9% | 99.01% |
-| Mansour Al-Salemi | Hafs | 114 | 100.0% | 0.80 | 74.5% | 98.64% |
-| Mohammad Albukheet | Hafs | 114 | 100.0% | 0.85 | 85.5% | 99.82% |
-| Ahmad Shaheen | Hafs | 114 | 100.0% | 0.84 | 83.7% | 99.65% |
-| Abdulrasheed Soufi | Hafs | 114 | 100.0% | 0.83 | 79.6% | 98.75% |
-| Ahmad Al Nufais | Hafs | 114 | 100.0% | 0.83 | 79.0% | 94.15% |
-| Ahmad Deban | Hafs | 114 | 100.0% | 0.82 | 80.6% | 99.29% |
-| Peshawa Qadr Al-Kurdi | Hafs | 114 | 100.0% | 0.84 | 82.0% | 97.82% |
-| Mahmoud Khalil Al-Hussary (Duri) | Al-Duri | 114 | 99.93% | 0.85 | 89.1% | 98.29% |
+| Mansour Al-Salemi | Hafs | 114 | 100.0% | 0.80 | 74.6% | 98.64% |
+| Mohammad Albukheet | Hafs | 114 | 100.0% | 0.85 | 85.6% | 99.82% |
+| Ahmad Shaheen | Hafs | 114 | 100.0% | 0.84 | 83.8% | 99.65% |
+| Abdulrasheed Soufi | Hafs | 114 | 100.0% | 0.83 | 79.7% | 98.83% |
+| Ahmad Al Nufais | Hafs | 114 | 100.0% | 0.83 | 79.1% | 94.16% |
+| Ahmad Deban | Hafs | 114 | 100.0% | 0.83 | 80.7% | 99.29% |
+| Peshawa Qadr Al-Kurdi | Hafs | 114 | 100.0% | 0.84 | 82.1% | 97.82% |
+| Mahmoud Khalil Al-Hussary (Duri) | Al-Duri | 114 | 100.0% | 0.85 | 89.2% | 98.29% |
 | Haitham Aldukhain | Hafs | 114 | 100.0% | 0.83 | 80.1% | 97.71% |
-| Muhammad Abu Sneina (Qalun) | Qalun | 114 | 100.0% | 0.85 | 83.9% | no ayah timings |
-| Mohammed Al-Amin Qeniwa (Qalun) | Qalun | 114 | 100.0% | 0.88 | 88.5% | no ayah timings |
+| Muhammad Abu Sneina (Qalun) | Qalun | 114 | 100.0% | 0.85 | 84.1% | no ayah timings |
+| Mohammed Al-Amin Qeniwa (Qalun) | Qalun | 114 | 100.0% | 0.88 | 88.6% | no ayah timings |
 | Ahmad Deban (Shubah) | Shu'bah | 114 | 99.99% | 0.85 | 83.4% | no ayah timings |
 | Ahmad Deban (Bazzi) | Al-Bazzi | 114 | 100.0% | 0.84 | 82.4% | no ayah timings |
 | Ahmad Deban (Qalun) | Qalun | 114 | 100.0% | 0.83 | 82.1% | no ayah timings |
-| Abdulaziz Alturki | Hafs | 114 | 100.0% | 0.86 | 82.8% | 98.89% |
+| Abdulaziz Alturki | Hafs | 114 | 100.0% | 0.86 | 82.9% | 98.93% |
 | Ahmad Deban (Duri) | Al-Duri | 114 | 100.0% | 0.83 | 81.4% | no ayah timings |
-| Marwan Alakri (Qalun) | Qalun | 114 | 99.02% | 0.81 | 77.8% | no ayah timings |
+| Marwan Alakri (Qalun) | Qalun | 114 | 99.02% | 0.81 | 77.9% | no ayah timings |
 | Mustafa Ismail (Mujawwad) | Hafs | 114 | 100.0% | 0.76 | 66.0% | 96.3% |
-| Ahmad Issa Al Maasaraawi | Hafs | 114 | 100.0% | 0.83 | 81.2% | 99.21% |
+| Ahmad Issa Al Maasaraawi | Hafs | 114 | 100.0% | 0.83 | 81.2% | 99.24% |
 | Ibrahim Kshidan (Qalun) | Qalun | 114 | 100.0% | 0.85 | 83.3% | no ayah timings |
 | Sayed Ahmad Hashemi | Hafs | 114 | 100.0% | 0.83 | 81.2% | 99.47% |
-| Khalid Mohammadi | Hafs | 114 | 100.0% | 0.82 | 79.8% | 99.09% |
-| Okasha Kameny (Bazzi) | Al-Bazzi | 114 | 100.0% | 0.82 | 78.6% | 97.38% |
+| Khalid Mohammadi | Hafs | 114 | 100.0% | 0.83 | 79.9% | 99.09% |
+| Okasha Kameny (Bazzi) | Al-Bazzi | 114 | 100.0% | 0.82 | 78.7% | 97.41% |
 | Hasan Saleh | Hafs | 114 | 100.0% | 0.84 | 79.7% | 86.29% |
-| Saleh Alshamrani | Hafs | 114 | 100.0% | 0.80 | 72.5% | 96.31% |
-| Ahmad Deban (Warsh) | Warsh | 114 | 100.0% | 0.82 | 78.9% | no ayah timings |
-| Issa Omar Sanankoua | Hafs | 114 | 100.0% | 0.83 | 80.2% | 98.75% |
-| Ali Alhuthaifi (Shubah) | Shu'bah | 114 | 100.0% | 0.82 | 81.5% | 99.87% |
-| Anas Alemadi | Hafs | 114 | 100.0% | 0.85 | 82.1% | 99.34% |
-| Hicham Lharraz (Warsh) | Warsh | 114 | 100.0% | 0.83 | 80.1% | no ayah timings |
+| Saleh Alshamrani | Hafs | 114 | 100.0% | 0.80 | 72.6% | 96.41% |
+| Ahmad Deban (Warsh) | Warsh | 114 | 100.0% | 0.82 | 79.0% | no ayah timings |
+| Issa Omar Sanankoua | Hafs | 114 | 100.0% | 0.83 | 80.3% | 98.88% |
+| Ali Alhuthaifi (Shubah) | Shu'bah | 114 | 100.0% | 0.82 | 81.6% | 99.87% |
+| Anas Alemadi | Hafs | 114 | 100.0% | 0.85 | 82.1% | 99.36% |
+| Hicham Lharraz (Warsh) | Warsh | 114 | 100.0% | 0.84 | 80.2% | no ayah timings |
 | Saber Abdulhakm (Qalun) | Qalun | 114 | 100.0% | 0.83 | 81.7% | no ayah timings |
 | Saber Abdulhakm (Duri) | Al-Duri | 114 | 100.0% | 0.84 | 81.9% | no ayah timings |
-| Muhammad Burhaji | Hafs | 114 | 100.0% | 0.83 | 79.3% | 98.86% |
-| Hassan Aldaghriri | Hafs | 114 | 100.0% | 0.85 | 83.8% | 99.15% |
-| Abdelmoujib Benkirane (Warsh) | Warsh | 114 | 99.3% | 0.83 | 78.8% | no ayah timings |
+| Muhammad Burhaji | Hafs | 114 | 100.0% | 0.83 | 79.4% | 98.86% |
+| Hassan Aldaghriri | Hafs | 114 | 100.0% | 0.85 | 83.9% | 99.2% |
+| Abdelmoujib Benkirane (Warsh) | Warsh | 114 | 100.0% | 0.83 | 79.1% | no ayah timings |
 | Mustapha Gharbi (Warsh) | Warsh | 114 | 100.0% | 0.84 | 80.6% | no ayah timings |
 
 "Ayahs where mp3quran puts them": the share of ayahs whose start we found inside the span mp3quran's
 ayah timing gives that ayah. Most of the rest are mp3quran's mistakes, not ours: their timings are off
 by an ayah or more in some surahs (Mohammad Saayed (Warsh), surah 2: 284 ayahs, Ahmad Talib bin Humaid, surah 2: 283 ayahs, Ahmad Al Nufais, surah 2: 283 ayahs, Abdulrahman Alsuwayid, surah 2: 280 ayahs, Ahmad Talib bin Humaid, surah 26: 227 ayahs, Mohammad Saayed (Warsh), surah 26: 225 ayahs). We checked such surahs by what the model hears at
-each place: at our ayah starts it hears the ayah's first words, at theirs it does not. The 30,365
-ayahs (of 716,628) are listed in `differs-from-mp3quran.csv`.
+each place: at our ayah starts it hears the ayah's first words, at theirs it does not. The 30,015
+ayahs (of 715,436) are listed in `differs-from-mp3quran.csv`.
 
 ## How it was made
 
